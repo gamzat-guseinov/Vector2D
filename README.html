@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vector2D Engine — документация</title>
+<style>
+:root{--bg:#0b1020;--panel:#131a2e;--text:#e8ecf8;--muted:#9aa7c2;--accent:#6ea8fe;--accent2:#7ee0b8;--border:#26314d;--code:#05080f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;display:flex}
+aside{position:sticky;top:0;height:100vh;width:260px;flex:none;overflow-y:auto;background:#0e1427;border-right:1px solid var(--border);padding:16px}
+aside h4{margin:18px 0 6px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+aside .logo{font-size:20px;font-weight:700;color:var(--accent)}
+aside a{display:block;color:var(--text);text-decoration:none;padding:3px 8px;border-radius:6px;font-size:14px}
+aside a:hover{background:#1a2442;color:var(--accent)}
+aside input{width:100%;margin-top:10px;padding:7px 10px;background:var(--code);border:1px solid var(--border);border-radius:8px;color:var(--text)}
+main{flex:1;min-width:0;max-width:960px;padding:24px 28px 80px;margin:0 auto}
+section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px 28px;margin-bottom:22px;scroll-margin-top:12px}
+h1{margin:0 0 8px;color:var(--accent);font-size:30px}h2{color:var(--accent2);border-bottom:1px solid var(--border);padding-bottom:4px;margin-top:26px}h3{color:var(--accent2)}
+.kind{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+code{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-family:Consolas,"JetBrains Mono",monospace;font-size:13.5px}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}pre code{background:none;border:none;padding:0;color:#d7e3ff}
+pre.sig{border-left:3px solid var(--accent);margin-bottom:4px}pre.sig code{color:#a9c7ff}
+.m{margin:16px 0 20px}.m p{margin:4px 0 6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}th{background:#18223a;color:var(--accent)}td.t{color:var(--muted);font-family:Consolas,monospace;white-space:nowrap}
+.note{border-left:4px solid var(--accent);background:#101a30;padding:10px 14px;border-radius:8px;margin:14px 0}
+@media(max-width:800px){body{display:block}aside{position:static;height:auto;width:auto}main{padding:16px}}
+</style></head><body>
+<aside><div class="logo">Vector2D</div><input id="q" placeholder="Поиск по классам…" oninput="f(this.value)">
+<h4>Руководство</h4><a href="#start">Быстрый старт</a><a href="#files">Структура проекта</a><a href="#platforms">Платформы и сборка</a><a href="#concepts">Основные понятия</a><a href="#numbers">Числа без f</a><a href="#recipes">Рецепты</a><a href="#errors">Частые ошибки</a><h4>Классы и функции</h4><div id="cl"><a href="#game_fn" data-s="game()">game()</a><a href="#Game" data-s="game">Game</a><a href="#Group" data-s="group">Group</a><a href="#Joint" data-s="joint">Joint</a><a href="#HingeJoint" data-s="hingejoint">HingeJoint</a><a href="#FrictionJoint" data-s="frictionjoint">FrictionJoint</a><a href="#PistonJoint" data-s="pistonjoint">PistonJoint</a><a href="#SpringJoint" data-s="springjoint">SpringJoint</a><a href="#RopeJoint" data-s="ropejoint">RopeJoint</a><a href="#WheelJoint" data-s="wheeljoint">WheelJoint</a><a href="#MouseJoint" data-s="mousejoint">MouseJoint</a><a href="#Side" data-s="side">Side</a><a href="#GameObject" data-s="gameobject">GameObject</a><a href="#Rectangle" data-s="rectangle">Rectangle</a><a href="#Circle" data-s="circle">Circle</a><a href="#Text" data-s="text">Text</a><a href="#Sprite" data-s="sprite">Sprite</a><a href="#Button" data-s="button">Button</a><a href="#Line" data-s="line">Line</a><a href="#Ray" data-s="ray / rayhit">Ray / RayHit</a><a href="#Vec2" data-s="vec2">Vec2</a><a href="#Color" data-s="color">Color</a><a href="#Camera" data-s="camera">Camera</a><a href="#PhysicsWorld" data-s="physicsworld">PhysicsWorld</a><a href="#Timer" data-s="timer">Timer</a><a href="#Debug" data-s="debug">Debug</a><a href="#Anchor" data-s="anchor">Anchor</a><a href="#Ease" data-s="ease">Ease</a><a href="#Body" data-s="body">Body</a><a href="#Key" data-s="key">Key</a><a href="#Screen" data-s="screen / scalemode">Screen / ScaleMode</a><a href="#Viewport" data-s="viewport">Viewport</a><a href="#AnimationScript" data-s="animationscript">AnimationScript</a><a href="#Animation" data-s="animation">Animation</a><a href="#Platform" data-s="platform / soundplayer">Platform / SoundPlayer</a><a href="#Sound" data-s="sound">Sound</a><a href="#Assets" data-s="assets">Assets</a><a href="#GameView" data-s="gameview (compose)">GameView (Compose)</a><a href="#JvmPlatform" data-s="jvmplatform">JvmPlatform</a><a href="#Renderer" data-s="renderer">Renderer</a><a href="#Texture" data-s="texture">Texture</a><a href="#SwingWindow" data-s="swingwindow (запуск без gradle)">SwingWindow (запуск без Gradle)</a><a href="#helpers" data-s="функции-помощники">Функции-помощники</a></div></aside>
+<main><section id="start"><h1>Быстрый старт</h1>
+<p>Движок работает на <b>Android, iOS, Windows, macOS, Linux и в браузере</b>. Игра пишется один раз на Kotlin, а запускается везде. Эта страница проведёт от пустого компьютера до своей игры со своими картинками и звуками.</p>
+
+<h3>Шаг 1. Что нужно установить</h3>
+<table>
+<tr><th>Для чего</th><th>Что поставить</th></tr>
+<tr><td>Быстрый запуск на компьютере (без Gradle)</td><td><b>Java 17 или новее</b> и <b>kotlinc</b> (компилятор Kotlin). Проверка: в терминале <code>java -version</code> и <code>kotlinc -version</code>.</td></tr>
+<tr><td>Сборка через Gradle (все платформы)</td><td>Gradle 8.x (или Android Studio / IntelliJ IDEA, они приносят свой Gradle).</td></tr>
+<tr><td>Android</td><td>Android Studio и Android SDK. Телефон или эмулятор.</td></tr>
+<tr><td>iOS</td><td>Mac с Xcode.</td></tr>
+<tr><td>Браузер</td><td>Ничего лишнего: нужен только Gradle.</td></tr>
+</table>
+<p>Для первого знакомства достаточно первой строки таблицы.</p>
+
+<h3>Шаг 2. Получить проект</h3>
+<p>Есть два способа, результат одинаковый:</p>
+<ul>
+<li><b>Через генератор:</b> запусти <code>python vector2d.py</code>. Папка <code>vector2d</code> появится в «Документах» (<code>Documents</code> или <code>Документы</code>).</li>
+<li><b>Через архив:</b> распакуй <code>vector2d.zip</code> куда удобно.</li>
+</ul>
+<p>Это и есть твой проект. Открывай его в любом редакторе (IntelliJ IDEA, Android Studio, VS Code).</p>
+
+<h3>Шаг 3. Проверить, что всё работает</h3>
+<p>Открой терминал в папке проекта и запусти пример:</p>
+<pre><code>./run.sh platformer      # Linux и macOS
+run.bat platformer       # Windows</code></pre>
+<p>Первый запуск компилирует движок и занимает до минуты. Откроется окно с платформером: бег по A и D, прыжок по пробелу. Другие примеры: <code>sandbox</code> и <code>clicker</code>. Если окно открылось, всё установлено правильно.</p>
+
+<h3>Шаг 4. Какие файлы твои, а какие нет</h3>
+<table>
+<tr><th>Что</th><th>Где</th><th>Трогать?</th></tr>
+<tr><td><b>Твоя игра</b></td><td><code>app/src/commonMain/kotlin/mygame/</code></td><td>Да, здесь живёт весь твой код</td></tr>
+<tr><td><b>Твои картинки, звуки, файлы</b></td><td><code>app/src/commonMain/composeResources/files/</code></td><td>Да, клади сюда</td></tr>
+<tr><td>Какая игра запускается через Gradle</td><td><code>app/src/commonMain/kotlin/App.kt</code></td><td>Только строка с <code>myGame()</code></td></tr>
+<tr><td>Какая игра запускается через <code>run.sh</code></td><td><code>swing/Main.kt</code></td><td>Если добавляешь новые игры</td></tr>
+<tr><td>Примеры</td><td><code>app/src/commonMain/kotlin/examples/</code></td><td>Читай и копируй из них, можно удалить</td></tr>
+<tr><td>Движок</td><td><code>core/</code>, <code>compose/</code></td><td>Нет: это сам движок</td></tr>
+<tr><td>Файлы запуска на платформах</td><td><code>app/src/androidMain</code>, <code>iosMain</code>, <code>desktopMain</code>, <code>jsMain</code>, <code>iosApp/</code></td><td>Почти никогда</td></tr>
+</table>
+
+<h3>Шаг 5. Написать свою игру</h3>
+<p>Открой <code>app/src/commonMain/kotlin/mygame/MyGame.kt</code>. Это готовый рабочий шаблон: пол, игрок с картинкой, прыжок со звуком, камера. Запусти его:</p>
+<pre><code>./run.sh mygame</code></pre>
+<p>Теперь меняй код и запускай снова. Минимальная игра выглядит так:</p>
+<pre><code>package mygame
+
+import vector2d.*
+
+fun myGame() = game("Моя игра", 800, 600) {
+    gravity = 1500f
+
+    rectangle(0, 250, 800, 40) { solid() }          // пол
+
+    val player = rectangle(0, 0, 40, 40) {
+        color = Color.BLUE
+        physics()                                   // падает и сталкивается
+    }
+
+    onUpdate { player.vx = axisX * 300 }            // A/D, стрелки
+    onKey(Key.SPACE) { if (player.onGround) player.jump(600) }
+}</code></pre>
+<p>Главное, что надо знать: <code>game(...)</code> только <b>описывает</b> игру и возвращает объект <code>Game</code>. Окно, цикл кадров и ввод даёт платформа. Поэтому в файле игры нет функции <code>main</code>.</p>
+
+<h3>Шаг 6. Запустить на всех платформах</h3>
+<p>Файл <code>App.kt</code> уже указывает на твою игру: <code>remember { myGame() }</code>. Дальше команды из раздела «Платформы и сборка»: <code>gradle :app:run</code> для компьютера, <code>gradle :app:installDebug</code> для Android, <code>gradle :app:jsBrowserDevelopmentRun</code> для браузера, Xcode для iOS.</p>
+
+<h3>Как добавить вторую игру, уровень или экран</h3>
+<p>Все файлы в папке <code>mygame</code> компилируются автоматически. Новый файл создаётся так:</p>
+<pre><code>// app/src/commonMain/kotlin/mygame/Level2.kt
+package mygame
+
+import vector2d.*
+
+fun level2() = game("Уровень 2", 900, 600) {
+    text("Второй уровень", 0, 0, 32)
+}</code></pre>
+<p>Чтобы запустить его через <code>run.sh</code>, добавь строку в <code>swing/Main.kt</code>, а чтобы через Gradle, замени <code>myGame()</code> на <code>level2()</code> в <code>App.kt</code>:</p>
+<pre><code>// swing/Main.kt
+import mygame.level2
+...
+"level2" -> level2()
+
+// запуск
+./run.sh level2</code></pre>
+<p>Если хочешь хранить код в другой папке (например, <code>app/src/commonMain/kotlin/shooter</code>), добавь её в команду <code>kotlinc</code> внутри <code>run.sh</code> и <code>run.bat</code> рядом с <code>mygame</code>. Для Gradle ничего добавлять не нужно: он берёт всё из <code>app/src/commonMain/kotlin</code>.</p>
+
+<h3>Как подключить свои файлы к игре</h3>
+<p><b>1. Положи файл в папку</b> <code>app/src/commonMain/composeResources/files/</code>. Туда же уже положены примеры: <code>hero.png</code>, <code>jump.wav</code>, <code>coin.wav</code>. Подпапки разрешены:</p>
+<pre><code>files/
+  hero.png
+  jump.wav
+  levels/level1.txt
+  images/enemy.png</code></pre>
+<p><b>2. В коде пиши путь от папки <code>files</code></b>, без самого слова <code>files</code>:</p>
+<pre><code>sprite("hero.png", 0, 0)                  // files/hero.png
+sprite("images/enemy.png", 200, 0)        // files/images/enemy.png
+sound("jump.wav")                         // files/jump.wav</code></pre>
+<p><b>3. Запусти игру заново.</b> Файлы подхватываются при запуске: после добавления нового файла перезапусти <code>run.sh</code> или пересобери Gradle-сборку.</p>
+
+<h3>Что можно загружать</h3>
+<table>
+<tr><th>Тип</th><th>Как использовать</th><th>Форматы</th></tr>
+<tr><td>Картинка</td><td><code>sprite("hero.png", x, y)</code> (размер берётся из файла, или задай: <code>sprite("hero.png", x, y, 64, 64)</code>)</td><td>png, jpg, gif, bmp, webp</td></tr>
+<tr><td>Звук и музыка</td><td><code>val s = sound("jump.wav")</code>, затем <code>s.play()</code>. Музыка по кругу: <code>s.play(0.5, loop = true)</code></td><td><b>wav</b> работает везде. На десктопе ещё aiff и au. mp3, ogg и m4a зависят от платформы (Android, iOS, браузер умеют)</td></tr>
+<tr><td>Текст (уровни, диалоги)</td><td><code>readText("levels/level1.txt") { text -> ... }</code></td><td>любой текстовый файл</td></tr>
+<tr><td>Любые данные</td><td><code>readBytes("data.bin") { bytes -> ... }</code></td><td>любые</td></tr>
+</table>
+<p>Загрузка идёт <b>в фоне</b>, поэтому код не ждёт файл. Спрайт появится, когда картинка загрузится. Звук можно вызывать сразу: он заиграет, как только загрузится. Если нужно дождаться всего заранее (например, для экрана загрузки), используй <code>preload</code>:</p>
+<pre><code>preload("hero.png", "jump.wav", "levels/level1.txt") {
+    // всё загружено, можно начинать
+    startLevel()
+}</code></pre>
+
+<h3>Пример: уровень из текстового файла</h3>
+<p>Файл <code>files/levels/level1.txt</code>:</p>
+<pre><code>..........
+..........
+...#..#...
+##########</code></pre>
+<p>Код, который строит из него уровень (<code>#</code> — стена):</p>
+<pre><code>readText("levels/level1.txt") { text ->
+    if (text == null) return@readText          // файла нет
+    text.lines().forEachIndexed { row, line -&gt;
+        line.forEachIndexed { column, symbol -&gt;
+            if (symbol == '#') {
+                rectangle(-200 + column * 40, -100 + row * 40, 40, 40) { solid() }
+            }
+        }
+    }
+}</code></pre>
+
+<h3>Сохранения игры (это другие файлы)</h3>
+<p>Прогресс игрока не кладут в <code>files</code>: эти файлы только читаются. Для сохранений есть отдельные функции, они работают на всех платформах:</p>
+<pre><code>saveText("save.txt", "level=3;coins=120")
+val save = loadText("save.txt")            // null, если сохранения ещё нет</code></pre>
+
+<h3>Если что-то не работает</h3>
+<table>
+<tr><th>Что видишь</th><th>Причина и решение</th></tr>
+<tr><td>Вместо картинки розовый прямоугольник, в консоли «не найден»</td><td>Неверное имя или путь. Проверь регистр букв (<code>Hero.png</code> и <code>hero.png</code> разные файлы), расширение и что файл лежит в <code>composeResources/files</code>. Не пиши <code>files/</code> в начале пути.</td></tr>
+<tr><td>Картинка не появилась сразу</td><td>Она грузится в фоне. Это нормально, она появится через мгновение. Для ожидания используй <code>preload</code>.</td></tr>
+<tr><td>Звука нет</td><td>Формат не поддерживается платформой (на десктопе только wav, aiff, au). Конвертируй в wav. В браузере звук включается после первого клика. Причина пишется в консоль.</td></tr>
+<tr><td>Новый файл не виден</td><td>Перезапусти игру (<code>run.sh</code>) или пересобери Gradle-сборку.</td></tr>
+<tr><td><code>Unresolved reference</code> у новой функции игры</td><td>Проверь <code>package mygame</code> в начале файла и <code>import vector2d.*</code>.</td></tr>
+<tr><td>Игра не запускается через <code>run.sh mygame</code></td><td>Убедись, что файл лежит в папке <code>mygame</code> и функция называется <code>myGame()</code> (регистр важен).</td></tr>
+</table>
+<p>Все сообщения об ошибках загрузки выводятся в консоль, где запущена игра. Смотри их в первую очередь.</p>
+
+<h3>Что дальше</h3>
+<p>Прочитай раздел «Основные понятия» (как устроен мир и координаты), затем «Рецепты» с готовыми приёмами: физика, камера, анимации, таймеры, лучи. Каждый класс описан на своей странице со всеми функциями.</p>
+</section><section id="files"><h1>Структура проекта</h1>
+<pre><code>vector2d/
+  settings.gradle.kts, build.gradle.kts    сборка (Gradle)
+  run.sh, run.bat                          запуск без Gradle (десктоп)
+  README.html                              эта документация
+  core/                                    ядро: чистый Kotlin
+    src/commonMain/kotlin/vector2d/
+      Game.kt          game(), класс Game: сцена, ввод, таймеры, файлы
+      GameObject.kt    базовый объект: положение, физика, события, анимации
+      Shapes.kt        Rectangle, Circle, Text, Sprite, Button
+      Physics.kt       PhysicsWorld: обёртка над Box2D (org/jbox2d - исходники порта)
+      Camera.kt        Camera и Viewport
+      Animation.kt     твины (плавные изменения)
+      Timer.kt         after / every
+      Debug.kt         сетка, оси, коллайдеры, FPS
+      Input.kt         клавиши (Key) и состояние ввода
+      Math.kt          Vec2, Color, Anchor, Ease, random, chance, lerp
+      Renderer.kt      интерфейс рисования, Texture
+      Platform.kt      интерфейс платформы и SoundPlayer
+      Assets.kt        загрузка картинок, звуков, файлов
+      Sound.kt         класс Sound
+    src/desktopMain/kotlin/vector2d/
+      JvmPlatform.kt   платформа для JVM: файлы, звук wav/aiff/au
+      SwingBackend.kt  окно на Swing (запуск без Gradle)
+  compose/                                 рисование через Compose Multiplatform
+    src/commonMain/.../GameView.kt         GameView(game): цикл, ввод, масштаб
+    src/commonMain/.../ComposeRenderer.kt  реализация Renderer
+    src/commonMain/.../ComposePlatform.kt  реализация Platform
+    src/{android,ios,desktop,js}Main/      звук и файлы каждой платформы
+  app/                                     примеры и запуск
+    src/commonMain/kotlin/mygame/          ТВОЯ ИГРА (шаблон MyGame.kt)
+    src/commonMain/kotlin/examples/        Platformer, Sandbox, ClickerGame
+    src/commonMain/kotlin/App.kt           какую игру показывать (myGame())
+    src/commonMain/composeResources/files/ картинки, звуки, файлы игры
+    src/{desktop,android,ios,js}Main/      вход для каждой платформы
+  iosApp/                                  Swift-обёртка для Xcode
+  swing/Main.kt                            запуск примеров без Gradle</code></pre>
+<p>Свою игру пиши в <code>app/src/commonMain/kotlin/mygame/</code> (шаблон <code>MyGame.kt</code>), файлы — в <code>app/src/commonMain/composeResources/files/</code>. Пошаговая инструкция — в разделе «Быстрый старт».</p>
+</section><section id="platforms"><h1>Платформы и сборка</h1>
+<table>
+<tr><th>Платформа</th><th>Как запустить</th><th>Звук</th></tr>
+<tr><td>Windows, macOS, Linux (без Gradle)</td><td><code>./run.sh platformer</code> или <code>run.bat platformer</code></td><td>wav, aiff, au</td></tr>
+<tr><td>Windows, macOS, Linux (Gradle)</td><td><code>gradle :app:run</code></td><td>wav, aiff, au</td></tr>
+<tr><td>Android</td><td><code>gradle :app:installDebug</code> (нужен Android SDK и устройство/эмулятор)</td><td>форматы Android: wav, ogg, mp3, m4a</td></tr>
+<tr><td>iOS</td><td>собрать <code>gradle :app:linkDebugFrameworkIosSimulatorArm64</code>, затем открыть <code>iosApp</code> в Xcode (только на macOS)</td><td>форматы iOS: wav, mp3, m4a, aiff</td></tr>
+<tr><td>Браузер</td><td><code>gradle :app:jsBrowserDevelopmentRun</code></td><td>всё, что умеет браузер: wav, ogg, mp3</td></tr>
+</table>
+<h3>Из чего состоит сборка</h3>
+<ul>
+<li><code>:core</code> — ядро движка. Чистый Kotlin, никаких Java-классов в общем коде.</li>
+<li><code>:compose</code> — рисование и ввод через Compose Multiplatform. Одна реализация на все платформы. Главная функция — <code>GameView(game)</code>.</li>
+<li><code>:app</code> — примеры игр и запуск на каждой платформе. Свою игру добавляй сюда.</li>
+</ul>
+<h3>Файлы игры (assets)</h3>
+<p>Картинки, звуки и любые файлы клади в <code>app/src/commonMain/composeResources/files/</code>. Запуск без Gradle читает ту же папку. В коде пишется только имя: <code>sprite("hero.png")</code>, <code>sound("jump.wav")</code>.</p>
+<p>В браузере файлы грузятся по сети асинхронно, поэтому всё в движке построено на загрузке в фоне: спрайт появится, когда картинка придёт, звук заиграет, когда загрузится. Чтобы дождаться всего заранее, используй <code>preload(...)</code>.</p>
+<h3>Сохранения</h3>
+<table>
+<tr><th>Платформа</th><th>Где лежит</th></tr>
+<tr><td>Десктоп</td><td><code>~/.vector2d/&lt;название игры&gt;/</code></td></tr>
+<tr><td>Android</td><td>личная папка приложения (<code>filesDir</code>)</td></tr>
+<tr><td>iOS</td><td>папка Documents приложения</td></tr>
+<tr><td>Браузер</td><td><code>localStorage</code> (небольшие данные)</td></tr>
+</table>
+<h3>Что проверено, а что нет</h3>
+<div class="warn">
+<p><b>Проверено сборкой и тестами:</b> ядро на JVM, запуск без Gradle (Swing), загрузка картинок и звука, сохранения, физика, отрисовка.</p>
+<p><b>Написано, но не собиралось:</b> Gradle-проект, Compose-бэкенд и реализации для Android, iOS, браузера. Код написан под Kotlin 2.0.21 и Compose Multiplatform 1.7.3, но Android, iOS и веб собрать в среде разработки было нельзя. Первая сборка может потребовать мелких правок (версии плагинов, имена API). Если что-то не собирается, пришли текст ошибки.</p>
+</div>
+<h3>Ограничения платформ</h3>
+<ul>
+<li>Видео пока не поддерживается.</li>
+<li>На десктопе звук — только wav, aiff, au (mp3 и ogg без внешних библиотек не играют). Для остальных платформ лучше использовать wav: он работает везде.</li>
+<li>Браузер включает звук только после первого клика или нажатия клавиши.</li>
+<li>iOS нельзя «закрыть» из игры: <code>quit()</code> там ничего не делает. В браузере тоже.</li>
+</ul>
+
+<h3>Если игра тормозит в большом окне</h3>
+<ul>
+<li><b>Запуск без Gradle (Swing)</b> рисует программно, и в очень больших окнах кадр упирается в вывод на экран. В самом движке рисование уже облегчено: сглаживание включается только для кругов, линий и повёрнутых фигур, прямоугольники и картинки рисуются без лишних копий. Для ещё большей скорости включи графический ускоритель Java: <code>JAVA_OPTS=-Dsun.java2d.opengl=true ./run.sh platformer</code> (Windows: <code>set JAVA_OPTS=-Dsun.java2d.opengl=true</code> и затем <code>run.bat platformer</code>).</li>
+<li><b>Gradle-сборки</b> (Compose) рисуют через Skia с видеокартой и в больших окнах работают быстрее. Для играм с большим экраном лучше использовать их.</li>
+<li>Если в игре очень много объектов, смотри F1: показывает FPS.</li>
+</ul>
+<h3>Ошибки сборки</h3>
+<table>
+<tr><th>Сообщение</th><th>Причина и решение</th></tr>
+<tr><td><code>Unresolved reference 'resources'</code> / <code>'Res'</code> в App.kt</td><td>Устарело: проект больше не использует сгенерированный класс <code>Res</code>. Файлы читаются через <code>readResourceBytes</code> из библиотеки ресурсов, поэтому Gradle-генерация для компиляции не нужна. Если ошибка осталась, значит в App.kt старая версия файла: возьми новую из архива.</td></tr>
+<tr><td>«Experimental» / <code>ExperimentalResourceApi</code></td><td>Часть API ресурсов Compose экспериментальная. В проекте разрешение уже включено в <code>build.gradle.kts</code> модулей <code>compose</code> и <code>app</code> и в нужных местах кода (<code>@OptIn</code>).</td></tr>
+</table>
+
+<h3>Тесты движка</h3>
+<p>Тесты лежат в <code>core/src/commonTest/kotlin/vector2d/</code> и запускаются без окна: <code>gradle :core:desktopTest</code> (на других платформах: <code>:core:testDebugUnitTest</code> для Android, <code>:core:jsBrowserTest</code> для веба). Покрыты: векторы и цвета, физика (падение, отскок, триггеры, быстрые объекты), слои, лучи, линии, подгонка под окно и <code>pin</code>, таймеры, плавные изменения.</p>
+<p>Для своей игры используй помощники из <code>TestHelpers.kt</code>: <code>testGame { ... }</code> создаёт игру без окна, <code>game.run(2)</code> проматывает две секунды.</p>
+<pre><code>@Test
+fun playerLandsOnFloor() {
+    val game = testGame { gravity = 1000f }
+    game.rectangle(0, 100, 400, 20) { solid() }
+    val player = game.rectangle(0, 0, 20, 20) { physics() }
+
+    game.run(2)
+
+    assertTrue(player.onGround)
+}</code></pre>
+<div class="warn"><p><b>Проверено:</b> все 38 тестов проходят на JVM (запущены через собственный мини-запускатель, потому что в моей среде нет <code>kotlin-test</code>). Подключение <code>kotlin("test")</code> в <code>core/build.gradle.kts</code> я не собирал.</p></div>
+
+<h3>Производительность: что сделано и как беречь скорость</h3>
+<table>
+<tr><th>Где</th><th>Что сделано</th></tr>
+<tr><td>Физика</td><td>Пары объектов для проверки отбираются быстро (сортировка по левому краю, соседи справа), а не перебором всех со всеми. 800 тел: 3 мс на кадр вместо 18 мс. Быстрые объекты не пролетают сквозь тонкие стены: кадр дробится на шаги по скорости.</td></tr>
+<tr><td>Рисование</td><td>Порядок слоёв (<code>zIndex</code>) поддерживается без создания новых списков в каждом кадре. Размер текста измеряется только когда текст или размер шрифта изменились.</td></tr>
+<tr><td>Файлы</td><td>Картинки и звуки на десктопе читаются в фоновом потоке и попадают в игру, когда готовы. Звук запускается в отдельном потоке.</td></tr>
+</table>
+<p><b>Советы:</b></p>
+<ul>
+<li>Удаляй объекты, которые ушли за экран или стали ненужными (<code>destroy()</code>): каждое физическое тело стоит времени.</li>
+<li>Неподвижное делай через <code>solid()</code>, а не <code>physics()</code>: статические объекты почти бесплатны.</li>
+<li>Слои (<code>ignore</code>, <code>collideOnly</code>) уменьшают число проверяемых пар.</li>
+<li>Не вызывай <code>cast()</code> луча десятки раз в кадр без нужды. Для линии видимости хватает одного <code>raycast</code> на врага.</li>
+<li>Смотри FPS по <code>F1</code>. Проверка скорости есть в тестах: <code>PerformanceTest</code> (1000 тел, 120 кадров должны уложиться в 3 секунды).</li>
+</ul>
+
+<h3>Запуск из CodeAssist и других сред без Gradle</h3>
+<p>Такие среды запускают программу в своём интерпретаторе со своей, часто более старой копией Compose. Поэтому окно на Compose может упасть с ошибкой вроде <code>VmUnsupportedException: no static ... WindowInsets_notMobileKt.getSafeDrawing</code>. В проекте это обходится: отступы чёлки читаются только на Android и iOS, на десктопе Compose-версия среды не используется для них. Если среда всё равно падает на другом вызове Compose, запускай игру через Swing: <code>swing/Main.kt</code> (или <code>run.sh</code> / <code>run.bat</code>) не использует Compose вообще и работает в любой среде с Java.</p>
+<p>Предупреждения компилятора из кода Box2D (<code>org/jbox2d</code>) подавлены в самих файлах, поэтому они не засоряют вывод сборки.</p>
+
+<h3>Сборка на GitHub Actions (если компьютер слабый)</h3>
+<p>В проекте есть файл <code>.github/workflows/build.yml</code>. Он собирает проект на серверах GitHub, поэтому слабому компьютеру собирать ничего не нужно.</p>
+<ol>
+<li>Создай репозиторий на GitHub (для публичного репозитория Actions бесплатны).</li>
+<li>Распакуй <code>vector2d.zip</code> и загрузи в репозиторий <b>содержимое папки</b> (файл .zip отправлять не нужно). Скрытую папку <code>.github</code> нужно загрузить тоже: через <code>git</code> это происходит само, а в веб-интерфейсе GitHub её надо перетащить отдельно.</li>
+<li>Открой вкладку <b>Actions</b>: сборка уже запустилась. Зелёная галочка значит успех, красный крест значит ошибка: открой задачу и пришли текст ошибки.</li>
+<li>Готовый Android-APK и сайт скачиваются из блока <b>Artifacts</b> внизу страницы завершённой сборки.</li>
+</ol>
+<p>Четыре задачи: <code>desktop</code> (тесты ядра и десктоп), <code>android</code> (APK), <code>web</code> (сайт) и <code>ios</code> (только по кнопке Run workflow). Проект на Gradle раньше нигде не собирался, поэтому первые запуски могут показать ошибки настроек: это нормально, их нужно по очереди исправить.</p>
+
+<h3>Если картинки и звуки не загружаются в окне Compose</h3>
+<p>Сообщения <code>Не удалось загрузить картинку: hero.png</code> значат, что среда запуска не скопировала папку <code>composeResources</code>. Функция <code>readGameAsset</code> (она подключена в <code>App.kt</code>) сначала читает файлы стандартным способом, а на десктопе при неудаче ищет их в <code>app/src/commonMain/composeResources/files</code> от текущей папки и выше, затем в ресурсах classpath. Файлы должны лежать именно там.</p>
+<h3>Скорость на слабом компьютере</h3>
+<p>Среды вроде CodeAssist запускают программу не обычной Java, а собственным интерпретатором байт-кода. В нём любой код, включая физику, идёт в разы медленнее, чем в настоящей JVM. Поэтому замеряй скорость обычной Java: <code>run.sh</code> / <code>run.bat</code> (Swing) или jar из GitHub Actions, который запускается командой <code>java -jar</code>. Для слабых компьютеров Swing-запуск остаётся самым лёгким вариантом: у Compose Desktop (Skia) выше накладные расходы на кадр.</p>
+
+<h3>Как открыть jar на Linux</h3>
+<ol>
+<li>Проверь Java: <code>java -version</code> (нужна 17 или новее). Если нет: <code>sudo apt install openjdk-17-jre</code>.</li>
+<li>Запусти: <code>java -jar имя.jar</code>.</li>
+</ol>
+<p>Это сработает только для «толстого» jar, в котором лежат все библиотеки. Обычный jar, который собирает среда разработки, содержит только классы проекта, и запуск даст <code>NoClassDefFoundError</code>. Проверить, толстый ли он: <code>unzip -l имя.jar | head</code> (должны быть папки <code>androidx</code>, <code>kotlin</code>). Толстый jar десктопной версии собирает GitHub Actions: в блоке Artifacts задачи <code>desktop</code> лежит <code>desktop-jar</code>. Локально его делает команда <code>gradle :app:packageUberJarForCurrentOS</code>, файл появится в <code>app/build/compose/jars</code>.</p>
+</section><section id="concepts"><h1>Основные понятия</h1>
+<h3>Мир и координаты</h3>
+<ul>
+<li>Точка <code>(0, 0)</code> находится в центре окна. X растёт вправо, Y растёт <b>вниз</b> (как на экране). Поэтому «вверх» — это отрицательный Y, а прыжок — отрицательная скорость по Y.</li>
+<li>Изменить начало координат: <code>origin = Anchor.TOP_LEFT</code>.</li>
+<li>Все размеры и расстояния — в пикселях, скорости — в пикселях в секунду, углы — в градусах.</li>
+<li>Положение объекта (<code>x</code>, <code>y</code>) — это его точка привязки <code>anchor</code>. По умолчанию это центр.</li>
+</ul>
+<h3>Из чего состоит игра</h3>
+<ol>
+<li><code>game(...) { ... }</code> создаёт объект <code>Game</code>. Внутри блока ты описываешь сцену. Показывает игру платформа (<code>GameView</code>).</li>
+<li>Объекты создаются функциями <code>rectangle</code>, <code>circle</code>, <code>text</code>, <code>sprite</code>, <code>button</code>.</li>
+<li>Поведение задаётся обработчиками: <code>onUpdate</code>, <code>onKey</code>, <code>onMouseClick</code>, <code>obj.onClick</code>, <code>obj.onCollide</code>, таймерами <code>after</code> и <code>every</code>.</li>
+</ol>
+<h3>Что происходит каждый кадр (по порядку)</h3>
+<ol>
+<li>Срабатывают таймеры <code>after</code> / <code>every</code>.</li>
+<li>У каждого объекта идут анимации и его <code>onUpdate</code>.</li>
+<li>Выполняются обработчики <code>onUpdate</code> игры (здесь обычно задают скорости).</li>
+<li>Физика: гравитация, движение, столкновения, затем события <code>onCollide</code>.</li>
+<li>Обновляется камера.</li>
+<li>Рисуется сцена: объекты сортируются по <code>zIndex</code>, поверх — отладка.</li>
+</ol>
+<p>Время кадра <code>dt</code> ограничено 0.05 секунды, чтобы после «подвисания» игра не делала гигантских скачков.</p>
+<h3>Режимы объекта</h3>
+<table>
+<tr><th>Вызов</th><th>Что получается</th></tr>
+<tr><td><i>(ничего)</i></td><td>Просто картинка. Не сталкивается, физика не действует.</td></tr>
+<tr><td><code>solid()</code></td><td>Неподвижная твёрдая стена или пол.</td></tr>
+<tr><td><code>physics()</code></td><td>Падает под гравитацией, сталкивается, отскакивает, его можно толкать.</td></tr>
+<tr><td><code>trigger()</code></td><td>Зона: пропускает сквозь себя, но сообщает о касании через <code>onCollide</code>.</td></tr>
+</table>
+<div class="note">Столкновения считаются только если хотя бы один из двух объектов — <code>physics()</code>. Две неподвижные штуки друг на друга не реагируют.</div>
+<h3>Ограничения</h3>
+<ul>
+<li>Коллайдеры — только прямоугольники и круги. Поворот <code>rotation</code> и масштаб <code>scale</code> меняют лишь картинку.</li>
+<li>У <code>text</code> нет коллайдера. Вызов <code>physics()</code> / <code>solid()</code> / <code>trigger()</code> на тексте печатает предупреждение в консоль.</li>
+<li>Размер игрового поля задаётся в <code>game(...)</code>, а под окно оно подстраивается само: по умолчанию целиком с чёрными полями (<code>ScaleMode.FIT</code>), либо на всё окно (<code>ScaleMode.EXPAND</code>). Подробнее — класс <code>Screen</code>.</li>
+</ul>
+</section><section id="numbers"><h1>Числа без f</h1>
+<p>В Kotlin свойство типа <code>Float</code> нельзя присвоить целым числом: <code>player.vx = 300</code> — ошибка, нужно <code>300f</code>. Чтобы не спотыкаться, в движке сделано так:</p>
+<table>
+<tr><th>Где</th><th>Можно писать</th></tr>
+<tr><td>Функции создания и анимации (<code>rectangle</code>, <code>moveTo</code>, <code>after</code>…)</td><td>Любые числа: <code>rectangle(0, 250, 800, 40)</code></td></tr>
+<tr><td>Методы-помощники</td><td><code>setPosition(100, 200)</code>, <code>setSize(50, 50)</code>, <code>setVelocity(300, 0)</code>, <code>jump(700)</code>, <code>push(200, -300)</code></td></tr>
+<tr><td>Присваивание свойству</td><td>Нужен Float: <code>player.vx = 300f</code></td></tr>
+<tr><td>Прибавление к свойству</td><td>Можно без f: <code>player.x += 5</code></td></tr>
+</table>
+<p>Умножение вида <code>axisX * 300</code> уже даёт Float, поэтому <code>player.vx = axisX * 300</code> работает без f.</p>
+</section><section id="recipes"><h1>Рецепты</h1>
+<h3>Платформер: бег и прыжок</h3>
+<pre><code>val player = rectangle(0, 0, 36, 54) {
+    friction = 0f            // чтобы не липнуть к стенам
+    physics()
+}
+onUpdate { player.vx = axisX * 320 }
+onKey(Key.SPACE, Key.W) { if (player.onGround) player.jump(720) }
+camera.follow(player)</code></pre>
+<h3>Игра с видом сверху</h3>
+<pre><code>gravity = 0f
+val ship = circle(0, 0, 20) { physics(); drag = 3f }
+onUpdate {
+    ship.vx = axisX * 250
+    ship.vy = axisY * 250
+}</code></pre>
+<h3>Собрать монетку</h3>
+<pre><code>circle(300, 100, 11) { tag = "coin"; trigger() }
+
+player.onCollide { other ->
+    if (other.tag == "coin") other.destroy()
+}</code></pre>
+<h3>Метки через enum (без опечаток)</h3>
+<pre><code>enum class Kind { COIN, ENEMY }
+
+circle(300, 100, 11) { tag = Kind.COIN; trigger() }
+
+player.onCollide { other ->
+    if (other.tag == Kind.COIN) other.destroy()
+}
+findAll(Kind.ENEMY).forEach { it.destroy() }</code></pre>
+<p>Строки тоже работают, но опечатка в <code>"coin"</code> не будет замечена до запуска. Enum лучше.</p>
+<h3>Счёт, закреплённый на экране</h3>
+<pre><code>val score = text("Счёт: 0", -430, -280, 22) {
+    ui = true                        // не двигается с камерой
+    anchor = Anchor.TOP_LEFT
+}
+score.text = "Счёт: 5"</code></pre>
+<h3>Кнопка</h3>
+<pre><code>button("Играть", 0, 0, 220, 60) {
+    color = Color.hex("2f7d4f")
+    onClick { println("Нажали!") }
+}</code></pre>
+<h3>Всплывающая цифра</h3>
+<pre><code>val popup = text("+10", mouse.x, mouse.y, 28) { color = Color.YELLOW }
+popup.moveBy(0, -60, 0.8, Ease.OUT)
+popup.fadeOut(0.8) { popup.destroy() }</code></pre>
+<h3>Спавн врагов по таймеру</h3>
+<pre><code>every(2) {
+    circle(random(-300, 300), -250, 15) { color = Color.RED; physics(); bounce = 0.5f }
+}</code></pre>
+<h3>Движущаяся платформа</h3>
+<pre><code>val lift = rectangle(0, 100, 160, 20) { solid() }
+fun up()   { lift.moveTo(0, -100, 2) { down() } }
+fun down() { lift.moveTo(0, 100, 2) { up() } }
+up()</code></pre>
+
+<h3>Интерфейс, который подходит любому окну</h3>
+<pre><code>fun myGame() = game("Игра", 900, 600) {
+    scaleMode = ScaleMode.EXPAND          // занять всё окно
+
+    text("Счёт: 0") { pin(Anchor.TOP_LEFT, 20, 20) }
+    button("Меню") { pin(Anchor.TOP_RIGHT, 20, 20) }
+    text("Подсказка") { pin(Anchor.BOTTOM_CENTER, 0, 16) }
+}</code></pre>
+<p>Объекты мира (<code>rectangle</code>, <code>circle</code>...) при EXPAND остаются на своих местах, а в стороны открывается больше мира. Делай фон и пол чуть шире экрана, чтобы пустоты не было.</p>
+
+<h3>Линия, которая тянется за объектами</h3>
+<pre><code>val a = circle(-100, 0, 40)
+val b = circle(100, 0, 40)
+
+line(0, 0, 0, 0, 4) {
+    color = Color.CYAN
+    dash = 12f; gap = 8f            // пунктир
+    rounded = true                  // круглые концы
+    attachStart(a)
+    attachEnd(b)
+}</code></pre>
+
+<h3>Слои: кто с кем сталкивается</h3>
+<pre><code>rectangle(0, 250, 800, 40) { solid(); layer = "ground" }
+
+val player = rectangle(0, 0, 40, 40) { physics(); layer = "player" }
+
+val bullet = circle(0, 0, 8) {
+    physics()
+    layer = "bullet"
+    ignore("player")             // пуля не задевает игрока
+}
+
+val ghost = rectangle(100, 0, 40, 40) {
+    physics()
+    ignore("ground")             // призрак проваливается сквозь пол
+}</code></pre>
+<p>Слои работают и для лучей (см. следующий шаг): луч сможет пропускать выбранные слои.</p>
+
+<h3>Лазер, который целится в мышь</h3>
+<pre><code>val laser = ray(0, 0, 0, 800) { show(Color.RED) }
+laser.ignoreObjects(player)
+
+onUpdate {
+    laser.aimAt(mouse)
+    laser.cast()
+    laser.firstHit?.let { println("Попал в ${it.obj.tag}") }
+}</code></pre>
+<h3>Пуля-луч: летит и поражает цель</h3>
+<pre><code>val shot = ray(player.x, player.y, 0, 600) { ignoreObjects(player) }
+shot.onHit { hit -> hit.obj.destroy() }
+shot.fire(900)                      // 900 пикселей в секунду</code></pre>
+<h3>Видит ли враг игрока</h3>
+<pre><code>val seen = raycast(enemy.center, player.center, ignore = enemy)
+if (seen?.obj == player) enemy.shoot()</code></pre>
+
+<h3>Перезарядка с полоской</h3>
+<pre><code>var ready = true
+val cooldown = after(2) { ready = true }.also { it.cancel() }   // не запущен
+
+val bar = rectangle(0, -250, 200, 10)
+
+onKey(Key.SPACE) {
+    if (ready) {
+        ready = false
+        cooldown.restart()               // отсчёт пошёл
+        shoot()
+    }
+}
+onUpdate { bar.width = 200 * cooldown.progress }</code></pre>
+<h3>Волны врагов и замедление времени</h3>
+<pre><code>every(1.5, times = 10) { spawnEnemy() }
+    .onFinish { text("Волна пройдена!") }
+
+onKey(Key.T) { timeScale = if (timeScale == 1f) 0.3f else 1f }  // замедление</code></pre>
+
+<h3>Появление окна с пружиной</h3>
+<pre><code>val window = rectangle(0, 0, 10, 10) { alpha = 0f }
+window.fadeIn(0.2)
+window.resizeTo(400, 300, 0.5, Ease.BACK_OUT)      // чуть проскакивает и возвращается</code></pre>
+<h3>Монетка: взлетает, крутится и исчезает</h3>
+<pre><code>coin.animate(onDone = { coin.destroy() }) {
+    parallel {
+        moveBy(0, -80, 0.6, Ease.OUT)
+        rotateBy(360, 0.6)
+    }
+    fadeOut(0.2)
+}</code></pre>
+<h3>Вечное парение</h3>
+<pre><code>balloon.animate {
+    forever {
+        moveBy(0, -15, 1.0, Ease.SINE_IN_OUT)
+        moveBy(0, 15, 1.0, Ease.SINE_IN_OUT)
+    }
+}</code></pre>
+<h3>Полёт по дуге</h3>
+<pre><code>ball.moveAlongCurve(listOf(vec2(100, -250), vec2(300, 0)), 1.2, Ease.LINEAR)</code></pre>
+<h3>Счётчик, который набегает</h3>
+<pre><code>label.tween(0, 1500, 2.0, Ease.OUT) { label.text = "Счёт: ${it.toInt()}" }</code></pre>
+<h3>Своя формула кривой</h3>
+<pre><code>val wobble = Ease { t -> t + sin(t * 20) * 0.05f * (1 - t) }   // дрожит и успокаивается
+box.moveTo(300, 0, 1.5, wobble)</code></pre>
+
+<h3>Подсветка при наведении</h3>
+<pre><code>val card = rectangle(0, 0, 160, 100) { color = Color.hex("2a3350") }
+
+onUpdate {
+    if (card.isHovered) card.outlineTo(3, Color.YELLOW)   // плавно появляется
+    else card.outlineTo(0)                                 // плавно исчезает
+}</code></pre>
+<h3>Выделенный объект</h3>
+<pre><code>selected?.removeOutline()
+selected = clicked
+selected?.outline(Color.CYAN, 2)</code></pre>
+
+<h3>Имена: обращаться к объекту из любого места</h3>
+<p>Имя необязательно. Если объект нужен только в одном месте, храни его в переменной. Если нужен издалека или объектов много, дай ему имя:</p>
+<pre><code>game("Игра") {
+    rectangle(0, 0, 40, 40) { name = "hero" }
+
+    for (i in 1..5) {
+        circle(i * 80, 100, 20) { name = "coin$i"; tag = "coin" }
+    }
+
+    onKey(Key.R) { this["hero"].setPosition(0, 0) }
+    onKey(Key.C) { named("coin3")?.destroy() }       // монетки 3 может уже не быть
+}</code></pre>
+<p><b>Имя или метка?</b> Имя одно на весь объект и уникально (<code>this["hero"]</code>). Метка может быть у многих (<code>findAll("coin")</code>). Их можно использовать вместе.</p>
+
+<h3>Группы: двигать много объектов как один</h3>
+<p>Собери корабль, меню или интерфейс в группу, и двигай, крути, прячь целиком. Дети хранят координаты относительно группы.</p>
+<pre><code>val ship = game.group(300, 200) {
+    +rectangle(0, 0, 80, 30)
+    +circle(45, 0, 10) { color = Color.RED }
+}
+ship.moveTo(600, 200, 2f)   // едет вся группа
+ship.rotation = 30f          // и крутится вся группа
+ship.visible = false         // и прячется вся группа</code></pre>
+<p><b>Важно:</b> группа отрисовки не меняет физику. Столкновения считаются по настоящим положениям объектов. Составные тела с физикой будут отдельной возможностью.</p>
+
+<h3>Хитбокс: твёрдая часть меньше картинки</h3>
+<p>По умолчанию столкновения считаются по размеру объекта. Если картинка больше «твёрдой» части (тень, ветки, развевающийся плащ), задай хитбокс. Нажми F1, чтобы увидеть рамки хитбоксов.</p>
+<pre><code>val player = sprite("hero.png") {
+    physics()
+    hitbox(30, 56, 0, 4)        // уже картинки и чуть ниже центра
+}
+
+val tree = sprite("tree.png") {
+    solid()
+    hitbox(24, 30, 0, 50)       // только ствол внизу
+}
+
+player.hitbox(30, 28, 0, 14)    // присел: хитбокс ниже, картинка прежняя</code></pre>
+<p><b>Важно:</b> клики мыши по-прежнему считаются по картинке, а не по хитбоксу. Хитбокс не поворачивается вместе с картинкой (вращающаяся физика будет отдельным шагом).</p>
+
+<h3>Что изменилось с физикой на Box2D</h3>
+<p>Код игры менять не нужно. Стало лучше: устойчивые стопки ящиков, точные столкновения, быстрые объекты не пролетают сквозь тонкие стены. Хитбоксы (<code>hitbox</code>) работают как раньше. Вращение тел и соединения (шарниры, поршни) идут следующими шагами плана: Box2D для них уже подключён.</p>
+
+<h3>Вращающиеся тела: ящики, колёса, шары</h3>
+<p>Включи вращение на нужных объектах. Остальные ведут себя по-старому (игрок-платформер не должен падать на бок).</p>
+<pre><code>game("Ящики") {
+    rectangle(450, 580, 900, 40) { solid() }
+    rectangle(300, 400, 200, 20) { solid(); rotation = 15f }   // наклонная полка (статика тоже может быть повёрнута)
+
+    repeat(10) { i -> rectangle(250 + i * 6, 50 - i * 60, 50, 50) { physics(rotates = true) } }
+    circle(150, 200, 25) { physics(rotates = true); bounce = 0.4f; angularVelocity = 180f }
+}</code></pre>
+<p><b>Важно:</b> у вращающегося тела хитбокс поворачивается вместе с ним, лучи тоже попадают по повёрнутой коробке. Круг при вращении получает чёрточку от центра к краю, чтобы вращение было видно. Если повернуть вращающееся тело руками (<code>box.rotation = 45f</code>), оно встанет под этим углом.</p>
+
+<h3>Соединения: маятник, мост, машина</h3>
+<pre><code>// Маятник
+val ball = circle(500, 300, 20) { physics() }
+hinge(ball, null, 400, 100)           // null: привязан к миру
+
+// Машина: кузов и два колеса с подвеской и мотором
+val car = rectangle(300, 400, 160, 30) { physics() }
+val w1 = circle(240, 430, 25) { physics(); friction = 1f }
+val w2 = circle(360, 430, 25) { physics(); friction = 1f }
+wheel(car, w1).motor(360)
+wheel(car, w2).motor(360)
+
+// Мост из досок на шарнирах
+var prev: GameObject = rectangle(50, 300, 20, 20) { solid() }
+repeat(8) { i ->
+    val plank = rectangle(90 + i * 40, 300, 40, 10) { physics() }
+    hinge(prev, plank, 70 + i * 40, 300)
+    prev = plank
+}
+
+// Дверь с ограничением угла и перетаскивание мышью
+hinge(door, frame, 100, 200).limits(-90, 0)
+val drag = mouseJoint(crate)
+onUpdate { drag.target = mouse }</code></pre>
+<p><b>Как работают пружина, верёвка и стержень.</b> Все три основаны на Box2D. Пружина и стержень — одна и та же связь между центрами, которая держит заданное расстояние. У пружины <code>frequency &gt; 0</code>, и связь мягкая (колеблется с этой частотой и гасится через <code>damping</code>). У стержня <code>frequency = 0</code>, и расстояние жёсткое. Верёвка — отдельный вид: она только запрещает расстоянию стать больше <code>maxLength</code>, а сближаться разрешает, поэтому провисает.</p>
+
+<h3>Платформы, которые проходятся снизу</h3>
+<pre><code>// Запрыгиваешь снизу, стоишь сверху
+rectangle(400, 400, 200, 12) { solid(); solidFrom(Side.TOP) }
+
+// Стена, которую можно пройти слева, но не справа
+rectangle(600, 300, 12, 300) { solid(); solidFrom(Side.RIGHT) }
+
+// Любой угол: твёрдая только со стороны «вверх-вправо»
+rectangle(300, 300, 200, 12) { solid(); solidFromAngle(-45, arc = 90) }</code></pre>
+<p>Неподвижные <code>solid()</code>-объекты теперь можно поворачивать (<code>rotation = 30f</code>): наклонная платформа работает как склон, и хитбокс поворачивается вместе с ней.</p>
+
+<h3>Вес, сила и сопротивление воздуха</h3>
+<pre><code>val feather = rectangle(100, 0, 50, 50) { physics(); drag = 4f }          // падает как лист
+val anvil   = rectangle(300, 0, 50, 50) { physics(); density = 8f }       // тяжёлая
+val rocket  = rectangle(500, 400, 20, 60) { physics() }
+onUpdate { if (key("space")) rocket.applyForce(0, -4000) }                // тяга: лёгкая ракета летит быстрее
+world.airDrag = 0.2f                                                      // воздух для всех тел
+rocket.maxSpeed = 600f                                                    // предел скорости
+boat.centerOfMass(0, 20)                                                  // низкий центр: не переворачивается</code></pre>
+<p>Одну и ту же силу легче и тяжелее тела разгоняют по-разному: ускорение = сила / масса. Масса считается как <code>density × площадь</code> (50×50 пикселей = 1 м²) или берётся из <code>mass</code>, если она задана.</p>
+
+<h3>Хитбокс-многоугольник и JSON</h3>
+<pre><code>// Точки вокруг центра объекта: x вправо, y вниз
+val ship = rectangle(400, 100, 60, 60) { physics(rotates = true) }
+ship.hitboxPolygon(0, -30,  30, 30,  -30, 30)       // треугольник
+
+// Вогнутая форма (буква Г) режется на выпуклые куски сама
+val corner = rectangle(200, 100, 80, 80) { physics() }
+corner.hitboxPolygon(-40, -40,  0, -40,  0, 0,  40, 0,  40, 40,  -40, 40)
+
+// Из JSON: фигура лежит в файле, а не в коде
+// ship.json: {"polygons": [[[0, -30], [30, 30], [-30, 30]]]}
+loadText("ship.json")?.let { ship.hitboxFromJson(it) }
+
+// Сохранить форму в файл
+saveText("ship.json", ship.hitboxToJson())</code></pre>
+<p>Нажми F1, чтобы увидеть контур хитбокса. Лучи (<code>ray</code>) и размер хитбокса работают по описывающему прямоугольнику многоугольника, столкновения по самой форме. Масса считается по площади многоугольника.</p>
+
+<h3>Лёд, батут и падение с разной массой</h3>
+<pre><code>rectangle(400, 560, 800, 40) { solid(); layer = "ice" }
+rectangle(150, 560, 100, 40) { solid(); layer = "trampoline" }
+val hero = rectangle(300, 100, 40, 40) { physics(); layer = "player" }
+
+surface("ice", "player", friction = 0.02)          // скользко
+surface("trampoline", "player", bounce = 1.1)      // подбрасывает</code></pre>
+<p>Без воздуха тяжёлый и лёгкий предметы падают одинаково: гравитация ускоряет все тела равно, как в жизни. Разницу даёт сопротивление: <code>drag</code> тормозит лёгкое тело сильнее, чем тяжёлое такой же формы, потому что сила торможения делится на массу. Чтобы перо падало медленнее камня, дай ему большой <code>drag</code> или маленькую <code>density</code> при том же <code>drag</code>.</p>
+
+<h3>Составное тело и группы столкновений</h3>
+<pre><code>// Один объект, несколько форм: прямоугольник и два колеса-круга
+val cart = rectangle(300, 100, 100, 40) { physics(rotates = true) }
+cart.addHitbox(100, 20)
+cart.addHitboxCircle(30, -35, 15)
+cart.addHitboxCircle(30, 35, 15)
+
+// Части персонажа не толкают друг друга
+val body = rectangle(100, 100, 30, 60) { physics(rotates = true); collisionGroup = -1 }
+val arm  = rectangle(130, 100, 50, 14) { physics(rotates = true); collisionGroup = -1 }
+hinge(arm, body, 115, 80)</code></pre>
+<p>Круги и многоугольники попадают и в JSON: <code>{"polygons": [...], "circles": [[x, y, радиус], ...]}</code>. Слои (<code>layer</code>, <code>ignore</code>) решают, кто с кем сталкивается по видам объектов, а <code>collisionGroup</code> задаёт исключение для конкретного набора объектов.</p>
+
+<h3>Хитбокс по форме картинки</h3>
+<pre><code>// Дерево с кроной: коллизия повторяет контур, а не прямоугольник
+val tree = sprite("tree.png", 300, 400, 160, 220) { physics(); bakeHitbox(tolerance = 3) }
+
+// Точнее: меньший допуск. Грубее и быстрее: больший.
+sprite("rock.png", 500, 400) { solid(); bakeHitbox(tolerance = 1) }
+
+// Один раз запёк и сохранил форму в файл, дальше грузишь без расчёта
+saveText("tree.json", tree.hitboxToJson())
+// позже: tree.hitboxFromJson(loadText("tree.json")!!)</code></pre>
+<p>Запекание берёт самую большую связную область: мелкие пятна игнорируются, дырки внутри не учитываются (для физики форма сплошная). Вогнутые контуры сами режутся на выпуклые куски. Если файла нет или он полностью прозрачный, хитбокс остаётся прямоугольным, а в консоль идёт сообщение. Размер спрайта задавай до <code>bakeHitbox</code>: точки масштабируются под размер в этот момент.</p>
+
+<h3>Обводка по контуру картинки</h3>
+<pre><code>val tree = sprite("tree.png", 300, 400, 160, 220) {
+    bakeHitbox(tolerance = 3)
+    outline(Color.YELLOW, 3)          // идёт по контуру дерева, а не по прямоугольнику
+}
+// outlineByShape = false вернёт прямоугольную обводку</code></pre>
+<p>Обводка рисуется на полтолщины снаружи контура. Она поворачивается и масштабируется вместе с объектом. У составных хитбоксов круглые части обводятся окружностями. Чтобы обводка пошла по картинке, хитбокс надо сначала запечь или задать многоугольником.</p>
+
+<h3>Анимация персонажа по листу спрайтов</h3>
+<pre><code>// hero.png: кадры 32x48 в сетке. Строка 0: стоит (0-3), строка 1: бежит (4-9)
+val hero = sprite("hero.png", 400, 300, 64, 96) {   // размер на экране 64x96
+    sheet(32, 48)
+    animation("idle", 0..3, fps = 6)
+    animation("run", 4..9, fps = 12)
+    animation("hit", 10..12, fps = 15, loop = false)
+    play("idle")
+}
+
+onUpdate {
+    if (isDown("right")) hero.play("run") else hero.play("idle")   // каждый кадр: безопасно
+}
+hero.play("hit", onFinish = { hero.play("idle") })</code></pre>
+
+<h3>Лист с отступами и кадрами разной формы</h3>
+<pre><code>sprite("tiles.png") { sheet(16, 16, margin = 1, spacing = 1) }       // сетка с рамками
+sprite("boss.png") { frame(0, 0, 64, 64); frame(64, 0, 80, 64) }       // кадры вручную</code></pre>
+
+<h3>GIF</h3>
+<pre><code>sprite("fire.gif", 300, 200)              // играет сам, с задержками из файла
+sprite("fire.gif", 300, 200) { crop(4, 4, 24, 40) }   // обрезать каждый кадр
+val boom = sprite("boom.gif", 300, 200) { animationSpeed = 2f }
+boom.stop(); boom.frame = 0               // взять управление: остановить и показать кадр</code></pre>
+<p>GIF раскладывается в одну картинку из кадров, поэтому всё остальное (обрезка, скорость, <code>frame</code>) работает так же, как у листа. Из GIF автоматически создаётся анимация <code>"default"</code>; можно описать свои через <code>animation(...)</code>. Первое обращение к <code>play</code>, <code>stop</code> или <code>frame</code> отключает автозапуск. Хитбокс по форме (<code>bakeHitbox</code>) берётся по показанному сейчас кадру.</p>
+<p><b>Размер:</b> кадры GIF хранятся без сжатия (4 байта на пиксель на кадр): GIF 200 x 200 на 50 кадров занимает около 8 МБ памяти. Для длинных и больших анимаций лучше лист спрайтов в PNG.</p>
+</section><section id="errors"><h1>Частые ошибки</h1>
+<table>
+<tr><th>Симптом</th><th>Причина и решение</th></tr>
+<tr><td>Объект висит в воздухе</td><td>Не вызван <code>physics()</code>, либо <code>gravityScale = 0</code>, либо <code>gravity = 0f</code>.</td></tr>
+<tr><td>Объект проваливается сквозь пол</td><td>У пола не вызван <code>solid()</code>. В консоль при этом ничего не печатается — проверь коллайдеры клавишей F1.</td></tr>
+<tr><td>Монета не собирается</td><td>У монеты <code>trigger()</code>, а у игрока должен быть <code>physics()</code>. Два неподвижных объекта событий не дают.</td></tr>
+<tr><td>Персонаж липнет к стене</td><td>У игрока <code>friction = 0f</code>.</td></tr>
+<tr><td>Игрок не прыгает</td><td>Проверь <code>player.onGround</code>. Прыжок — отрицательная скорость по Y: <code>jump(700)</code>.</td></tr>
+<tr><td>Текст не двигается вместе с миром / наоборот</td><td>Свойство <code>ui</code>: <code>true</code> — закреплён на экране.</td></tr>
+<tr><td>Картинка розовая</td><td>Файл не найден. Путь считается от папки, где запущена игра. Подробности в консоли.</td></tr>
+<tr><td><i>Type mismatch: Int / Float</i></td><td>Присваивание свойству требует <code>f</code>: <code>player.vx = 300f</code>. Или используй <code>setVelocity(300, 0)</code>.</td></tr>
+<tr><td>Клавиши «залипают»</td><td>Окно потеряло фокус. Движок сам отпускает все клавиши при потере фокуса.</td></tr>
+<tr><td>Звука нет</td><td>Формат платформы не поддерживается (на десктопе только wav/aiff/au) или файл лежит не в <code>composeResources/files</code>. В браузере звук включается после первого клика. Причина пишется в консоль.</td></tr>
+<tr><td>Картинка не появляется сразу</td><td>Она грузится в фоне. Для ожидания используй <code>preload(...)</code>.</td></tr>
+</table>
+<div class="note">Нажми F1 прямо в игре: покажутся коллайдеры (если включены в <code>debug</code>), FPS и координаты мыши.</div>
+</section><section id="game_fn"><div class="kind">функция</div><h1>game()</h1><p>Описывает игру и возвращает готовый объект <code>Game</code>. Окно не открывает: игру показывает платформа (<code>GameView</code>). Внутри <code>setup</code> доступны все функции класса <code>Game</code> без префикса.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>fun game(title: String = &quot;Vector2D&quot;, width: Int = 900, height: Int = 600, setup: Game.() -&gt; Unit): Game</code></pre><p>Создаёт игру с полем <code>width</code> x <code>height</code> и выполняет <code>setup</code>.</p><pre><code>fun myGame() = game(&quot;Моя игра&quot;, 800, 600) {
+    rectangle(0, 0, 50, 50)
+}</code></pre></div></section><section id="Game"><div class="kind">класс</div><h1>Game</h1><p>Главный объект игры. Внутри блока <code>game { }</code> ты находишься «внутри» него, поэтому пишешь просто <code>rectangle(...)</code>, <code>onUpdate { }</code>, <code>camera</code> и так далее.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>String</td><td><code>title</code></td><td>Заголовок окна (только чтение).</td></tr><tr><td class='t'>Int</td><td><code>width</code></td><td>Ширина окна в пикселях (только чтение).</td></tr><tr><td class='t'>Int</td><td><code>height</code></td><td>Высота окна в пикселях (только чтение).</td></tr><tr><td class='t'>Camera</td><td><code>camera</code></td><td>Камера сцены. См. класс <code>Camera</code>.</td></tr><tr><td class='t'>PhysicsWorld</td><td><code>world</code></td><td>Физический мир. Настройки физики. См. <code>PhysicsWorld</code>.</td></tr><tr><td class='t'>Debug</td><td><code>debug</code></td><td>Настройки отладки. См. <code>Debug</code>.</td></tr><tr><td class='t'>Color</td><td><code>background</code></td><td>Цвет фона. По умолчанию тёмно-синий <code>101522</code>.</td></tr><tr><td class='t'>Anchor</td><td><code>origin</code></td><td>Где на экране находится точка (0, 0) мира. По умолчанию <code>Anchor.CENTER</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>paused</code></td><td>Пауза: замирают физика, таймеры и анимации. Ввод (<code>onKey</code>, <code>onMouseClick</code>) продолжает работать, так что паузу можно снять клавишей.</td></tr><tr><td class='t'>Float</td><td><code>gravity</code></td><td>Гравитация в пикселях/с². По умолчанию 1000. <code>0f</code> — невесомость (игры с видом сверху). Ярлык на <code>world.gravity</code>.</td></tr><tr><td class='t'>Float</td><td><code>time</code></td><td>Сколько секунд идёт игра (только чтение).</td></tr><tr><td class='t'>Int</td><td><code>fps</code></td><td>Текущее число кадров в секунду (только чтение).</td></tr><tr><td class='t'>Float</td><td><code>axisX</code></td><td>Горизонтальная ось: -1 при A или ←, +1 при D или →, иначе 0. Только чтение.</td></tr><tr><td class='t'>Float</td><td><code>axisY</code></td><td>Вертикальная ось: -1 при W или ↑, +1 при S или ↓, иначе 0. Только чтение. Помни: Y вниз.</td></tr><tr><td class='t'>Vec2</td><td><code>mouse</code></td><td>Положение мыши в мире (с учётом камеры). Только чтение.</td></tr><tr><td class='t'>Vec2</td><td><code>mouseScreen</code></td><td>Положение мыши в пикселях окна. Только чтение.</td></tr><tr><td class='t'>Boolean</td><td><code>mouseDown</code></td><td>Зажата ли левая кнопка мыши. Только чтение.</td></tr><tr><td class='t'>ScaleMode</td><td><code>scaleMode</code></td><td>Как поле подгоняется под окно: <code>FIT</code> (по умолчанию) или <code>EXPAND</code>.</td></tr><tr><td class='t'>Screen</td><td><code>screen</code></td><td>Размер окна и положение поля в нём.</td></tr><tr><td class='t'>Float</td><td><code>viewWidth, viewHeight</code></td><td>Видимая область в игровых пикселях. При <code>EXPAND</code> зависит от окна.</td></tr><tr><td class='t'>Float</td><td><code>timeScale</code></td><td>Скорость времени: 1 обычная, 0.5 замедление, 2 ускорение. Влияет на физику, таймеры, анимации и камеру.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun rectangle(x: Number = 0, y: Number = 0, width: Number = 50, height: Number = 50, setup: Rectangle.() -&gt; Unit = {}): Rectangle</code></pre><p>Создаёт прямоугольник с центром в (<code>x</code>, <code>y</code>). В <code>setup</code> настраиваются его свойства.</p><pre><code>val box = rectangle(0, 0, 100, 40) {
+    color = Color.BLUE
+    solid()
+}</code></pre></div><div class="m"><pre class="sig"><code>fun circle(x: Number = 0, y: Number = 0, radius: Number = 25, setup: Circle.() -&gt; Unit = {}): Circle</code></pre><p>Создаёт круг с центром в (<code>x</code>, <code>y</code>) и радиусом <code>radius</code>.</p><pre><code>val ball = circle(0, -100, 20) { physics(); bounce = 0.8f }</code></pre></div><div class="m"><pre class="sig"><code>fun text(text: String, x: Number = 0, y: Number = 0, size: Number = 24, setup: Text.() -&gt; Unit = {}): Text</code></pre><p>Создаёт текст. <code>size</code> — высота шрифта. Для нескольких строк используй <code>\n</code>.</p><pre><code>val label = text(&quot;Привет&quot;, 0, -200, 32) { color = Color.YELLOW }</code></pre></div><div class="m"><pre class="sig"><code>fun sprite(path: String, x: Number = 0, y: Number = 0, width: Number? = null, height: Number? = null, setup: Sprite.() -&gt; Unit = {}): Sprite</code></pre><p>Создаёт картинку из файла (png, jpg). Если <code>width</code>/<code>height</code> не заданы, берётся размер файла. Если файл не найден — рисуется розовый прямоугольник и печатается сообщение.</p><pre><code>val hero = sprite(&quot;hero.png&quot;, 0, 0, 64, 64)</code></pre></div><div class="m"><pre class="sig"><code>fun button(label: String, x: Number = 0, y: Number = 0, width: Number = 200, height: Number = 56, setup: Button.() -&gt; Unit = {}): Button</code></pre><p>Создаёт кнопку с подписью. Клик задаётся через <code>onClick</code> внутри <code>setup</code>.</p><pre><code>button(&quot;Старт&quot;, 0, 0) {
+    onClick { println(&quot;Старт!&quot;) }
+}</code></pre></div><div class="m"><pre class="sig"><code>fun &lt;T : GameObject&gt; add(obj: T): T</code></pre><p>Добавляет на сцену свой объект (наследник <code>GameObject</code>). Для обычных фигур используй <code>rectangle</code>, <code>circle</code> и т.д.</p></div><div class="m"><pre class="sig"><code>fun remove(obj: GameObject)</code></pre><p>Убирает объект со сцены. То же, что <code>obj.destroy()</code>.</p></div><div class="m"><pre class="sig"><code>fun clearScene()</code></pre><p>Удаляет все объекты и таймеры. Обработчики клавиш и <code>onUpdate</code> остаются. Полезно для перезапуска уровня.</p><pre><code>onKey(Key.R) { clearScene(); buildLevel() }</code></pre></div><div class="m"><pre class="sig"><code>fun find(tag: Any): GameObject?</code></pre><p>Возвращает первый объект с такой меткой <code>tag</code> или <code>null</code>.</p><pre><code>val boss = find(&quot;boss&quot;)</code></pre></div><div class="m"><pre class="sig"><code>fun findAll(tag: Any): List&lt;GameObject&gt;</code></pre><p>Возвращает все объекты с такой меткой.</p><pre><code>findAll(&quot;coin&quot;).forEach { it.destroy() }</code></pre></div><div class="m"><pre class="sig"><code>val Key.isDown: Boolean</code></pre><p>Удерживается ли клавиша прямо сейчас. Работает только внутри блока <code>game { }</code>.</p><pre><code>if (Key.D.isDown) player.vx = 300f</code></pre></div><div class="m"><pre class="sig"><code>fun isMouseOver(obj: GameObject): Boolean</code></pre><p>Находится ли курсор над объектом. Короткая запись: <code>obj.isHovered</code>.</p></div><div class="m"><pre class="sig"><code>fun onKey(vararg keys: Key, action: () -&gt; Unit)</code></pre><p>Действие при <b>нажатии</b> любой из клавиш. Срабатывает один раз, повтор при удержании игнорируется.</p><pre><code>onKey(Key.SPACE, Key.W) { player.jump(700) }</code></pre></div><div class="m"><pre class="sig"><code>fun onKeyUp(vararg keys: Key, action: () -&gt; Unit)</code></pre><p>Действие при <b>отпускании</b> клавиши.</p><pre><code>onKeyUp(Key.SHIFT) { speed = 200f }</code></pre></div><div class="m"><pre class="sig"><code>fun onMouseClick(action: (position: Vec2) -&gt; Unit)</code></pre><p>Клик левой кнопкой в любое место. <code>position</code> — точка клика в мире. Срабатывает и при клике по объекту. Чтобы поймать клик по конкретному объекту, используй <code>obj.onClick</code>.</p><pre><code>onMouseClick { pos -&gt; circle(pos.x, pos.y, 10) { physics() } }</code></pre></div><div class="m"><pre class="sig"><code>fun onUpdate(action: (deltaTime: Float) -&gt; Unit)</code></pre><p>Выполняется каждый кадр. <code>deltaTime</code> — секунды с прошлого кадра. Здесь обычно задают скорости и проверяют условия.</p><pre><code>onUpdate { dt -&gt; coins += income * dt }</code></pre></div><div class="m"><pre class="sig"><code>fun after(seconds: Number, action: () -&gt; Unit): Timer</code></pre><p>Выполняет действие один раз через <code>seconds</code> секунд. Возвращает <code>Timer</code>, который можно отменить.</p><pre><code>after(2) { text(&quot;Готово!&quot;) }</code></pre></div><div class="m"><pre class="sig"><code>fun every(seconds: Number, times: Int = -1, action: () -&gt; Unit): Timer</code></pre><p>Повторяет действие каждые <code>seconds</code> секунд. <code>times</code> — сколько раз (-1 — бесконечно).</p><pre><code>every(1) { spawnEnemy() }
+every(0.5, times = 3) { blink() }</code></pre></div><div class="m"><pre class="sig"><code>fun sound(path: String): Sound</code></pre><p>Загружает звук из assets. Загрузка идёт в фоне, поэтому <code>play()</code> можно вызывать сразу: звук заиграет, как только загрузится. Один и тот же файл загружается один раз.</p><pre><code>val jump = sound(&quot;jump.wav&quot;)
+onKey(Key.SPACE) { jump.play() }</code></pre></div><div class="m"><pre class="sig"><code>fun preload(vararg paths: String, onDone: () -&gt; Unit = {})</code></pre><p>Заранее грузит картинки, звуки и файлы (тип определяется по расширению). <code>onDone</code> вызывается, когда всё готово. Полезно для экрана загрузки.</p><pre><code>preload(&quot;hero.png&quot;, &quot;jump.wav&quot;, &quot;level1.txt&quot;) { startLevel() }</code></pre></div><div class="m"><pre class="sig"><code>fun readText(path: String, onResult: (String?) -&gt; Unit)</code></pre><p>Читает текстовый файл из assets. Результат приходит в <code>onResult</code> (<code>null</code> — файла нет). Асинхронно, потому что в браузере файлы грузятся по сети.</p><pre><code>readText(&quot;level1.txt&quot;) { text -&gt; if (text != null) build(text) }</code></pre></div><div class="m"><pre class="sig"><code>fun readBytes(path: String, onResult: (ByteArray?) -&gt; Unit)</code></pre><p>Читает любой файл из assets как байты.</p></div><div class="m"><pre class="sig"><code>fun saveText(name: String, text: String): Boolean</code></pre><p>Сохраняет текст в личную папку игры (прогресс, настройки). <code>true</code> — получилось. Где именно лежит файл, зависит от платформы.</p><pre><code>saveText(&quot;save.txt&quot;, &quot;level=3;coins=120&quot;)</code></pre></div><div class="m"><pre class="sig"><code>fun saveBytes(name: String, data: ByteArray): Boolean</code></pre><p>Сохраняет произвольные данные.</p></div><div class="m"><pre class="sig"><code>fun loadText(name: String): String?</code></pre><p>Загружает сохранённый текст сразу (синхронно). <code>null</code> — такого файла нет.</p><pre><code>val save = loadText(&quot;save.txt&quot;)</code></pre></div><div class="m"><pre class="sig"><code>fun loadBytes(name: String): ByteArray?</code></pre><p>Загружает сохранённые данные.</p></div><div class="m"><pre class="sig"><code>fun quit()</code></pre><p>Закрывает игру там, где платформа это позволяет (десктоп, Android). На iOS и в браузере ничего не делает.</p><pre><code>onKey(Key.ESCAPE) { quit() }</code></pre></div><div class="m"><pre class="sig"><code>fun update(rawDelta: Float)</code></pre><p>Для бэкендов: один шаг игры. Вызывается платформой каждый кадр. Обычно не нужен.</p></div><div class="m"><pre class="sig"><code>fun render(renderer: Renderer)</code></pre><p>Для бэкендов: рисует кадр через <code>Renderer</code>.</p></div><div class="m"><pre class="sig"><code>fun keyDown(key: Key) / keyUp(key: Key)</code></pre><p>Для бэкендов: передать нажатие и отпускание клавиши.</p></div><div class="m"><pre class="sig"><code>fun mousePressed(position: Vec2) / mouseReleased() / mouseMoved(position: Vec2)</code></pre><p>Для бэкендов: передать события мыши или касания. <code>position</code> — в пикселях игрового поля.</p></div><div class="m"><pre class="sig"><code>fun releaseAll()</code></pre><p>Для бэкендов: отпустить все клавиши (потеря фокуса).</p></div><div class="m"><pre class="sig"><code>fun onResize(action: (width: Float, height: Float) -&gt; Unit)</code></pre><p>Окно изменило размер. В <code>action</code> приходит новый размер видимой области в игровых пикселях.</p><pre><code>onResize { w, h -&gt; println(&quot;Теперь $w x $h&quot;) }</code></pre></div><div class="m"><pre class="sig"><code>fun resize(pixelWidth: Number, pixelHeight: Number)</code></pre><p>Для бэкендов: окно получило новый размер.</p></div><div class="m"><pre class="sig"><code>fun setInsets(left: Number, top: Number, right: Number, bottom: Number)</code></pre><p>Для бэкендов: закрытые края окна (чёлка, панели) в настоящих пикселях.</p></div><div class="m"><pre class="sig"><code>fun line(x1: Number, y1: Number, x2: Number, y2: Number, thickness: Number = 2, setup: Line.() -&gt; Unit = {}): Line</code></pre><p>Создаёт линию от точки (x1, y1) до точки (x2, y2) с заданной толщиной.</p><pre><code>line(0, 0, 200, 100, 4) { color = Color.RED }</code></pre></div><div class="m"><pre class="sig"><code>fun ray(x: Number, y: Number, angle: Number = 0, distance: Number = 1000, setup: Ray.() -&gt; Unit = {}): Ray</code></pre><p>Создаёт луч из точки (x, y). <code>angle</code> в градусах: 0 — вправо, 90 — вниз. <code>distance</code> — как далеко он летит.</p><pre><code>val laser = ray(0, 0, 90, 300) { show(); cast() }</code></pre></div><div class="m"><pre class="sig"><code>fun raycast(from: Vec2, to: Vec2, ignore: GameObject? = null): RayHit?</code></pre><p>Быстрая проверка «что между двумя точками»: первый встреченный объект или <code>null</code>. Для линии видимости.</p><pre><code>val seen = raycast(enemy.center, player.center, ignore = enemy)
+if (seen?.obj == player) enemy.shoot()</code></pre></div><div class="m"><pre class="sig"><code>operator fun get(name: String): GameObject</code></pre><p>Объект по имени. Если такого нет, игра останавливается с понятным сообщением (с перечислением существующих имён).</p><pre><code>game[&quot;hero&quot;].x = 100</code></pre></div><div class="m"><pre class="sig"><code>fun named(name: String): GameObject?</code></pre><p>Объект по имени или <code>null</code>, если такого нет. Для случая, когда объекта может не быть.</p><pre><code>game.named(&quot;boss&quot;)?.destroy()</code></pre></div><div class="m"><pre class="sig"><code>fun group(x: Number = 0, y: Number = 0, setup: Group.() -&gt; Unit = {}): Group</code></pre><p>Создаёт группу отрисовки. Внутри блока <code>+объект</code> добавляет детей. Удаление группы удаляет и детей.</p><pre><code>val ship = group(200, 300) {
+    +rectangle(0, 0, 80, 30)
+    +circle(40, 0, 10)
+}
+ship.rotation = 45f</code></pre></div><div class="m"><pre class="sig"><code>fun hinge(a, b: GameObject?, x, y): HingeJoint</code></pre><p>Шарнир в точке (x, y). b = null — прикрепить к миру.</p><pre><code>val pendulum = circle(400, 300, 20) { physics() }
+hinge(pendulum, null, 400, 100)</code></pre></div><div class="m"><pre class="sig"><code>fun piston(a, b: GameObject?, x, y, axisX = 1, axisY = 0): PistonJoint</code></pre><p>Поршень: a скользит вдоль оси относительно b.</p><pre><code>piston(lift, null, 300, 500, 0, -1).limits(0, 300)</code></pre></div><div class="m"><pre class="sig"><code>fun spring(a, b, frequency = 4, damping = 0.5): SpringJoint</code></pre><p>Пружина между центрами.</p><pre><code>spring(ceiling, ball, frequency = 2)</code></pre></div><div class="m"><pre class="sig"><code>fun rod(a, b): SpringJoint</code></pre><p>Жёсткий стержень.</p><pre><code>rod(a, b)</code></pre></div><div class="m"><pre class="sig"><code>fun rope(a, b, maxLength: Number? = null): RopeJoint</code></pre><p>Верёвка (по умолчанию текущее расстояние).</p><pre><code>rope(hook, crate, 200)</code></pre></div><div class="m"><pre class="sig"><code>fun weld(a, b, x, y): Joint</code></pre><p>Склеивает объекты в одно целое.</p><pre><code>weld(hull, cannon, 300, 200)</code></pre></div><div class="m"><pre class="sig"><code>fun wheel(car, wheel, axisX = 0, axisY = 1, frequency = 4, damping = 0.7): WheelJoint</code></pre><p>Колесо с подвеской.</p><pre><code>wheel(car, w1).motor(360)</code></pre></div><div class="m"><pre class="sig"><code>fun pulley(a, b, ax, ay, bx, by, ratio = 1): Joint</code></pre><p>Блок: один груз опускается, второй поднимается.</p><pre><code>pulley(left, right, 200, 50, 400, 50)</code></pre></div><div class="m"><pre class="sig"><code>fun mouseJoint(obj, target = obj.center, force = 1000, frequency = 5): MouseJoint</code></pre><p>Перетаскивание мышью.</p><pre><code>val drag = mouseJoint(crate)
+onUpdate { drag.target = mouse }</code></pre></div><div class="m"><pre class="sig"><code>fun friction(a, b: GameObject? = null, force = 5, torque = 1): FrictionJoint</code></pre><p>Трение с миром или другим телом: тормозит скольжение и вращение. Для видов сверху (машинка на столе, шайба на льду), где пол сам не тормозит.</p><pre><code>val puck = circle(300, 300, 15) { physics(); vx = 300f }
+friction(puck, null, force = 40)</code></pre></div><div class="m"><pre class="sig"><code>fun surface(layerA, layerB, friction: Number? = null, bounce: Number? = null)</code></pre><p>Особые трение и упругость для столкновений двух слоёв, порядок слоёв не важен. Для этой пары берутся указанные значения вместо обычных <code>friction</code> и <code>bounce</code> объектов. Что не указано, остаётся обычным.</p><pre><code>surface(&quot;ice&quot;, &quot;player&quot;, friction = 0.02)
+surface(&quot;trampoline&quot;, &quot;player&quot;, bounce = 1.2)</code></pre></div><div class="m"><pre class="sig"><code>fun clearSurfaces()</code></pre><p>Убирает все особые пары.</p><pre><code>clearSurfaces()</code></pre></div></section><section id="Group"><div class="kind">класс</div><h1>Group</h1><p>Контейнер для рисования. Двигаешь, крутишь, масштабируешь группу, и все объекты внутри делают то же самое. Группы вкладываются друг в друга. Группа влияет <b>только на рисование и клики</b>: физику и столкновения она не меняет (для этого будут отдельные группы коллизий).</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>List&lt;GameObject&gt;</td><td><code>children</code></td><td>Дети группы.</td></tr><tr><td class='t'>Float</td><td><code>x, y, rotation, scale, alpha</code></td><td>Как у любого объекта. Дети двигаются внутри группы, их координаты считаются от её центра.</td></tr><tr><td class='t'>Boolean</td><td><code>visible</code></td><td>Скрыв группу, скрываешь всех детей.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun add(child: GameObject)</code></pre><p>Добавляет объект в группу. Если он был в другой группе, переезжает. Себя и своих предков добавить нельзя.</p><pre><code>hud.add(scoreText)</code></pre></div><div class="m"><pre class="sig"><code>operator fun GameObject.unaryPlus()</code></pre><p>Короткая запись добавления внутри блока группы.</p><pre><code>group(100, 100) {
+    +rectangle(0, 0, 40, 40)
+    +circle(50, 0, 20)
+}</code></pre></div><div class="m"><pre class="sig"><code>fun remove(child: GameObject)</code></pre><p>Достаёт объект из группы. Он остаётся на том же месте на экране (положение, поворот, масштаб, прозрачность пересчитываются).</p><pre><code>ship.remove(flag)</code></pre></div><div class="m"><pre class="sig"><code>fun innerToWorld(p: Vec2): Vec2 / fun worldToInner(p: Vec2): Vec2</code></pre><p>Перевод точки между координатами внутри группы и мировыми.</p><pre><code>val spot = ship.innerToWorld(Vec2(10f, 0f))</code></pre></div></section><section id="Joint"><div class="kind">класс</div><h1>Joint</h1><p>Соединение двух объектов. Создаётся функциями игры: <code>hinge</code>, <code>piston</code>, <code>spring</code>, <code>rod</code>, <code>rope</code>, <code>weld</code>, <code>wheel</code>, <code>pulley</code>, <code>mouseJoint</code>. Объекты должны иметь физику (<code>physics()</code> или <code>solid()</code>), иначе игра остановится с понятным сообщением. Соединение исчезает вместе с любым из объектов.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>GameObject</td><td><code>a</code></td><td>Первый объект.</td></tr><tr><td class='t'>GameObject?</td><td><code>b</code></td><td>Второй объект. null — соединение с миром (неподвижная точка).</td></tr><tr><td class='t'>Boolean</td><td><code>isAlive</code></td><td>Жив ли шарнир.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun destroy()</code></pre><p>Разрывает соединение. Объекты остаются.</p><pre><code>joint.destroy()</code></pre></div></section><section id="HingeJoint"><div class="kind">класс</div><h1>HingeJoint</h1><p>Шарнир: объекты вращаются друг относительно друга вокруг точки. Дверь, маятник, рука, колесо. Подвижные объекты автоматически начинают вращаться (<code>rotates</code>).</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>angle</code></td><td>Угол a относительно b в градусах.</td></tr><tr><td class='t'>Float</td><td><code>speed</code></td><td>Скорость вращения в градусах/с.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun motor(speed: Number, torque: Number = 1000)</code></pre><p>Мотор крутит шарнир со скоростью (градусы/с).</p><pre><code>joint.motor(speed = 90)</code></pre></div><div class="m"><pre class="sig"><code>fun noMotor()</code></pre><p>Выключает мотор.</p><pre><code>joint.noMotor()</code></pre></div><div class="m"><pre class="sig"><code>fun limits(minAngle: Number, maxAngle: Number)</code></pre><p>Ограничивает угол в градусах.</p><pre><code>door.limits(-90, 0)</code></pre></div><div class="m"><pre class="sig"><code>fun noLimits()</code></pre><p>Снимает ограничения.</p><pre><code>door.noLimits()</code></pre></div></section><section id="FrictionJoint"><div class="kind">класс</div><h1>FrictionJoint</h1><p>Трение вида сверху: тормозит движение и вращение тела. Создаётся функцией `friction`.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>maxForce</code></td><td>Максимальная сила торможения движения.</td></tr><tr><td class='t'>Float</td><td><code>maxTorque</code></td><td>Максимальная сила торможения вращения.</td></tr></table></section><section id="PistonJoint"><div class="kind">класс</div><h1>PistonJoint</h1><p>Поршень: объект скользит вдоль оси без вращения. Лифт, дверь-купе, амортизатор.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>offset</code></td><td>Сдвиг вдоль оси в пикселях.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun motor(speed: Number, force: Number = 1000)</code></pre><p>Мотор толкает со скоростью (пикселей/с).</p><pre><code>lift.motor(100)</code></pre></div><div class="m"><pre class="sig"><code>fun noMotor()</code></pre><p>Выключает мотор.</p><pre><code>lift.noMotor()</code></pre></div><div class="m"><pre class="sig"><code>fun limits(min: Number, max: Number)</code></pre><p>Ограничивает ход в пикселях.</p><pre><code>lift.limits(0, 300)</code></pre></div><div class="m"><pre class="sig"><code>fun noLimits()</code></pre><p>Снимает ограничения.</p><pre><code>lift.noLimits()</code></pre></div></section><section id="SpringJoint"><div class="kind">класс</div><h1>SpringJoint</h1><p>Пружина или жёсткий стержень между центрами двух объектов (<code>spring</code> и <code>rod</code>).</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>length</code></td><td>Длина покоя в пикселях.</td></tr><tr><td class='t'>Float</td><td><code>frequency</code></td><td>Жёсткость (колебаний/с). 0 — жёсткий стержень.</td></tr><tr><td class='t'>Float</td><td><code>damping</code></td><td>Затухание 0..1.</td></tr></table></section><section id="RopeJoint"><div class="kind">класс</div><h1>RopeJoint</h1><p>Верёвка: объекты не могут разойтись дальше длины, но могут сближаться.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>maxLength</code></td><td>Максимальная длина в пикселях.</td></tr></table></section><section id="WheelJoint"><div class="kind">класс</div><h1>WheelJoint</h1><p>Колесо с подвеской: колесо крутится и пружинит по оси относительно кузова.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>speed</code></td><td>Скорость вращения колеса в градусах/с.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun motor(speed: Number, torque: Number = 1000)</code></pre><p>Мотор колеса (положительная скорость — вправо).</p><pre><code>wheel.motor(360)</code></pre></div><div class="m"><pre class="sig"><code>fun noMotor()</code></pre><p>Выключает мотор.</p><pre><code>wheel.noMotor()</code></pre></div></section><section id="MouseJoint"><div class="kind">класс</div><h1>MouseJoint</h1><p>Тянет объект к точке (перетаскивание мышью). Меняй <code>target</code> каждый кадр.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Vec2</td><td><code>target</code></td><td>Куда тянуть, в координатах мира.</td></tr></table></section><section id="Side"><div class="kind">перечисление</div><h1>Side</h1><p>Сторона объекта: <code>TOP</code> (сверху), <code>BOTTOM</code> (снизу), <code>LEFT</code> (слева), <code>RIGHT</code> (справа). Используется в <code>solidFrom</code>.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>angle</code></td><td>Угол стороны в градусах: 0 вправо, 90 вниз, -90 вверх.</td></tr></table></section><section id="GameObject"><div class="kind">абстрактный класс</div><h1>GameObject</h1><p>Базовый класс для всего, что есть на сцене: <code>Rectangle</code>, <code>Circle</code>, <code>Text</code>, <code>Sprite</code>, <code>Button</code>. Все его свойства и методы доступны у любого объекта.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>x</code></td><td>Горизонтальная позиция (точка привязки <code>anchor</code>).</td></tr><tr><td class='t'>Float</td><td><code>y</code></td><td>Вертикальная позиция. Растёт вниз.</td></tr><tr><td class='t'>Vec2</td><td><code>position</code></td><td><code>x</code> и <code>y</code> вместе.</td></tr><tr><td class='t'>Float</td><td><code>width</code></td><td>Ширина.</td></tr><tr><td class='t'>Float</td><td><code>height</code></td><td>Высота.</td></tr><tr><td class='t'>Vec2</td><td><code>size</code></td><td><code>width</code> и <code>height</code> вместе.</td></tr><tr><td class='t'>Vec2</td><td><code>center</code></td><td>Центр объекта в мире (только чтение). Не зависит от <code>anchor</code>.</td></tr><tr><td class='t'>Float</td><td><code>rotation</code></td><td>Поворот в градусах по часовой стрелке. Только вид, на столкновения не влияет.</td></tr><tr><td class='t'>Float</td><td><code>scale</code></td><td>Масштаб отрисовки (1 — обычный). На столкновения не влияет. Влияет на попадание мышью.</td></tr><tr><td class='t'>Color</td><td><code>color</code></td><td>Цвет. У <code>Sprite</code> не используется.</td></tr><tr><td class='t'>Float</td><td><code>alpha</code></td><td>Прозрачность 0…1. Умножается на альфа-канал цвета.</td></tr><tr><td class='t'>Boolean</td><td><code>visible</code></td><td>Рисовать ли объект. Невидимый не реагирует на мышь, но физика продолжает работать.</td></tr><tr><td class='t'>Int</td><td><code>zIndex</code></td><td>Порядок отрисовки: больший рисуется поверх. При равных — тот, кто создан позже.</td></tr><tr><td class='t'>Anchor</td><td><code>anchor</code></td><td>Какая точка объекта считается его позицией. По умолчанию <code>Anchor.CENTER</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>ui</code></td><td><code>true</code> — объект закреплён на экране и не двигается с камерой (счёт, подсказки, кнопки меню).</td></tr><tr><td class='t'>Any</td><td><code>tag</code></td><td>Метка для поиска и проверок. Подойдёт строка (<code>&quot;coin&quot;</code>) или значение своего <code>enum</code> (<code>Kind.COIN</code>) — с enum компилятор ловит опечатки. Пустая строка по умолчанию.</td></tr><tr><td class='t'>Float</td><td><code>vx</code></td><td>Скорость по X (пикселей/с).</td></tr><tr><td class='t'>Float</td><td><code>vy</code></td><td>Скорость по Y (пикселей/с). Вверх — отрицательная.</td></tr><tr><td class='t'>Vec2</td><td><code>velocity</code></td><td><code>vx</code> и <code>vy</code> вместе.</td></tr><tr><td class='t'>Body</td><td><code>body</code></td><td>Тип тела: <code>NONE</code>, <code>STATIC</code>, <code>DYNAMIC</code> (только чтение; меняется через <code>solid()</code>, <code>physics()</code>, <code>trigger()</code>).</td></tr><tr><td class='t'>Boolean</td><td><code>isTrigger</code></td><td>Является ли объект зоной-триггером (только чтение).</td></tr><tr><td class='t'>Float</td><td><code>mass</code></td><td>Масса в килограммах. 0 — вычислить из <code>density</code> и площади. Чем больше, тем труднее сдвинуть.</td></tr><tr><td class='t'>Float</td><td><code>bounce</code></td><td>Упругость 0…1. При столкновении берётся большее значение из двух объектов.</td></tr><tr><td class='t'>Float</td><td><code>friction</code></td><td>Трение 0…1 (по умолчанию 0.4). При столкновении используется корень из произведения двух трений. 0 у игрока — не липнет к стенам.</td></tr><tr><td class='t'>Float</td><td><code>gravityScale</code></td><td>Множитель гравитации для этого объекта. 0 — не падает, -1 — падает вверх.</td></tr><tr><td class='t'>Float</td><td><code>drag</code></td><td>Сопротивление воздуха при движении. Складывается с <code>world.airDrag</code>. Лёгкая плоская коробка с большим drag падает медленно, как листок.</td></tr><tr><td class='t'>Boolean</td><td><code>onGround</code></td><td>Стоит ли объект на опоре (касается снизу). Нужен для прыжка. Только чтение.</td></tr><tr><td class='t'>Float</td><td><code>left, right, top, bottom</code></td><td>Границы объекта в мире (только чтение), без учёта <code>scale</code> и поворота. Удобно для проверок вроде <code>player.bottom &lt;= floor.top</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>collidable</code></td><td>Может ли объект сталкиваться (<code>open</code>, только чтение). У <code>Text</code> — <code>false</code>. Переопределяй в своём классе объектов.</td></tr><tr><td class='t'>Boolean</td><td><code>isRound</code></td><td>Круглый ли коллайдер (<code>open</code>, только чтение). У <code>Circle</code> — <code>true</code>, у остальных <code>false</code>.</td></tr><tr><td class='t'>Float</td><td><code>area</code></td><td>Площадь для автоматической массы (<code>open</code>, только чтение).</td></tr><tr><td class='t'>Boolean</td><td><code>isAlive</code></td><td>Находится ли объект на сцене (только чтение). После <code>destroy()</code> — <code>false</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>isHovered</code></td><td>Наведена ли на объект мышь (только чтение).</td></tr><tr><td class='t'>Any</td><td><code>layer</code></td><td>Слой для столкновений и лучей: строка или свой enum. По умолчанию <code>&quot;default&quot;</code>.</td></tr><tr><td class='t'>Color</td><td><code>outlineColor</code></td><td>Цвет обводки. По умолчанию белый.</td></tr><tr><td class='t'>Float</td><td><code>outlineWidth</code></td><td>Толщина обводки в игровых пикселях. 0 — обводки нет. Рисуется снаружи, размер объекта не меняется.</td></tr><tr><td class='t'>String?</td><td><code>name</code></td><td>Необязательное уникальное имя для обращения к объекту: <code>game["hero"]</code>. Если имя занято, оно не назначается и в консоль выводится предупреждение. Для однотипных объектов (монетки, враги) используй <code>tag</code>.</td></tr><tr><td class='t'>Group?</td><td><code>group</code></td><td>Группа, в которой лежит объект, или <code>null</code>.</td></tr><tr><td class='t'>Vec2 / Float</td><td><code>worldPosition, worldRotation, worldScale, worldAlpha</code></td><td>Итоговые значения с учётом всех родительских групп. Без группы равны обычным.</td></tr><tr><td class='t'>Float</td><td><code>hitboxWidth, hitboxHeight</code></td><td>Размер хитбокса сейчас (по умолчанию равен размеру объекта).</td></tr><tr><td class='t'>Vec2</td><td><code>hitboxCenter</code></td><td>Центр хитбокса в мире с учётом смещения.</td></tr><tr><td class='t'>Boolean</td><td><code>rotates</code></td><td>Вращается ли тело под действием физики. Включается через <code>physics(rotates = true)</code>.</td></tr><tr><td class='t'>Float</td><td><code>angularVelocity</code></td><td>Скорость вращения в градусах в секунду. Работает у тел с <code>rotates = true</code>: можно задать, можно прочитать.</td></tr><tr><td class='t'>Float</td><td><code>density</code></td><td>Плотность (кг на м²). Масса = плотность × площадь, если <code>mass</code> не задана. 50×50 пикселей = 1 м². По умолчанию 1.</td></tr><tr><td class='t'>Float</td><td><code>massKg</code></td><td>Итоговая масса в килограммах (только чтение). Для неподвижных тел 0.</td></tr><tr><td class='t'>Float</td><td><code>angularDrag</code></td><td>Сопротивление воздуха при вращении (нужно <code>rotates = true</code>).</td></tr><tr><td class='t'>Float</td><td><code>maxSpeed</code></td><td>Предел скорости в пикселях в секунду. 0 — без предела.</td></tr><tr><td class='t'>Int</td><td><code>collisionGroup</code></td><td>Группа столкновений. Один и тот же отрицательный номер: объекты никогда не сталкиваются друг с другом (части одного персонажа, звенья цепи). Положительный: всегда сталкиваются, даже если слои запрещают. 0 — группы нет, работают слои. Задавай до первого шага физики.</td></tr><tr><td class='t'>Boolean</td><td><code>outlineByShape</code></td><td>Если у объекта многоугольный или составной хитбокс (в том числе запечённый из картинки), обводка идёт по его контуру, а не по прямоугольнику. По умолчанию true; false — всегда обводить прямоугольник.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun distanceTo(other: GameObject): Float</code></pre><p>Расстояние между центрами двух объектов.</p><pre><code>if (player.distanceTo(enemy) &lt; 100) alarm()</code></pre></div><div class="m"><pre class="sig"><code>fun solid()</code></pre><p>Делает объект неподвижным твёрдым телом: пол, стена, платформа.</p><pre><code>rectangle(0, 250, 800, 40) { solid() }</code></pre></div><div class="m"><pre class="sig"><code>fun trigger()</code></pre><p>Делает объект зоной: сквозь неё можно проходить, но <code>onCollide</code> сообщит о касании.</p><pre><code>circle(0, 0, 10) { tag = &quot;coin&quot;; trigger() }</code></pre></div><div class="m"><pre class="sig"><code>fun setPosition(x: Number, y: Number)</code></pre><p>Ставит позицию из обычных чисел.</p><pre><code>player.setPosition(0, 200)</code></pre></div><div class="m"><pre class="sig"><code>fun setSize(width: Number, height: Number)</code></pre><p>Задаёт размер из обычных чисел.</p><pre><code>box.setSize(100, 20)</code></pre></div><div class="m"><pre class="sig"><code>fun setVelocity(vx: Number, vy: Number)</code></pre><p>Задаёт скорость из обычных чисел.</p><pre><code>player.setVelocity(0, 0)</code></pre></div><div class="m"><pre class="sig"><code>fun jump(speed: Number)</code></pre><p>Прыжок: задаёт скорость вверх <code>speed</code> (то есть <code>vy = -speed</code>).</p><pre><code>if (player.onGround) player.jump(700)</code></pre></div><div class="m"><pre class="sig"><code>fun push(dvx: Number, dvy: Number)</code></pre><p>Толчок: прибавляет к скорости.</p><pre><code>ball.push(200, -300)</code></pre></div><div class="m"><pre class="sig"><code>fun onClick(action: () -&gt; Unit)</code></pre><p>Действие при клике мышью по объекту. Клик получает самый верхний (по <code>zIndex</code>) объект с обработчиком.</p><pre><code>button.onClick { println(&quot;клик&quot;) }</code></pre></div><div class="m"><pre class="sig"><code>fun onCollide(action: (other: GameObject) -&gt; Unit)</code></pre><p>Вызывается в момент <b>начала</b> касания с другим объектом (а не каждый кадр). Работает и для твёрдых тел, и для триггеров. Объекты можно безопасно удалять внутри.</p><pre><code>player.onCollide { other -&gt;
+    if (other.tag == &quot;coin&quot;) other.destroy()
+}</code></pre></div><div class="m"><pre class="sig"><code>fun onUpdate(action: (deltaTime: Float) -&gt; Unit)</code></pre><p>Вызывается каждый кадр, пока объект жив.</p><pre><code>enemy.onUpdate { dt -&gt; enemy.x += 50 * dt }</code></pre></div><div class="m"><pre class="sig"><code>fun destroy()</code></pre><p>Удаляет объект со сцены.</p><pre><code>coin.destroy()</code></pre></div><div class="m"><pre class="sig"><code>fun contains(point: Vec2): Boolean</code></pre><p>Лежит ли точка мира внутри объекта (с учётом <code>scale</code>).</p></div><div class="m"><pre class="sig"><code>fun moveTo(x: Number, y: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно перемещает объект в точку. <code>onDone</code> вызывается по окончании.</p><pre><code>box.moveTo(200, 0, 1) { println(&quot;доехал&quot;) }</code></pre></div><div class="m"><pre class="sig"><code>fun moveBy(dx: Number, dy: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно сдвигает объект на <code>dx</code>, <code>dy</code>.</p><pre><code>popup.moveBy(0, -60, 0.8, Ease.OUT)</code></pre></div><div class="m"><pre class="sig"><code>fun fadeTo(target: Number, seconds: Number = 0.5, ease: Ease = Ease.LINEAR, onDone: () -&gt; Unit = {})</code></pre><p>Плавно меняет прозрачность до <code>target</code> (0…1).</p><pre><code>box.fadeTo(0.3, 1)</code></pre></div><div class="m"><pre class="sig"><code>fun fadeIn(seconds: Number = 0.5, onDone: () -&gt; Unit = {})</code></pre><p>Плавно делает объект непрозрачным.</p></div><div class="m"><pre class="sig"><code>fun fadeOut(seconds: Number = 0.5, onDone: () -&gt; Unit = {})</code></pre><p>Плавно делает объект прозрачным. Часто с <code>destroy()</code> в <code>onDone</code>.</p><pre><code>popup.fadeOut(0.5) { popup.destroy() }</code></pre></div><div class="m"><pre class="sig"><code>fun rotateTo(degrees: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно поворачивает до угла <code>degrees</code>.</p><pre><code>box.rotateTo(90, 1)</code></pre></div><div class="m"><pre class="sig"><code>fun scaleTo(target: Number, seconds: Number = 0.3, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно меняет масштаб.</p><pre><code>box.scaleTo(2, 0.5)</code></pre></div><div class="m"><pre class="sig"><code>fun colorTo(target: Color, seconds: Number = 0.3, ease: Ease = Ease.LINEAR, onDone: () -&gt; Unit = {})</code></pre><p>Плавно меняет цвет.</p><pre><code>box.colorTo(Color.RED, 0.5)</code></pre></div><div class="m"><pre class="sig"><code>fun pulse(amount: Number = 0.15, seconds: Number = 0.15)</code></pre><p>Короткое «подпрыгивание» размера. Хорошо для реакции на клик.</p><pre><code>coin.onClick { coin.pulse() }</code></pre></div><div class="m"><pre class="sig"><code>fun stopAnimations(tag: String? = null)</code></pre><p>Останавливает все анимации объекта или только одного вида: <code>&quot;move&quot;</code>, <code>&quot;fade&quot;</code>, <code>&quot;rotate&quot;</code>, <code>&quot;scale&quot;</code>, <code>&quot;color&quot;</code>.</p><pre><code>box.stopAnimations(&quot;move&quot;)</code></pre></div><div class="m"><pre class="sig"><code>abstract fun draw(renderer: Renderer, viewport: Viewport, camera: Camera)</code></pre><p>Рисует объект. Нужен только если делаешь свой класс объектов.</p></div><div class="m"><pre class="sig"><code>fun pin(to: Anchor, marginX: Number = 0, marginY: Number = 0)</code></pre><p>Приклеивает объект к краю или углу экрана. Работает при любом размере окна и учитывает чёлку (безопасную зону). Отступы считаются внутрь экрана. Включает <code>ui = true</code> и ставит <code>anchor</code>.</p><pre><code>text(&quot;Счёт&quot;) { pin(Anchor.TOP_LEFT, 20, 20) }
+button(&quot;Меню&quot;) { pin(Anchor.TOP_RIGHT, 16, 16) }</code></pre></div><div class="m"><pre class="sig"><code>fun unpin()</code></pre><p>Отклеивает объект: он остаётся там, где стоит сейчас.</p></div><div class="m"><pre class="sig"><code>fun ignore(vararg layers: Any)</code></pre><p>Не сталкиваться с объектами этих слоёв. Пуля, которая не задевает стрелка.</p><pre><code>bullet.layer = &quot;bullet&quot;
+bullet.ignore(&quot;player&quot;)</code></pre></div><div class="m"><pre class="sig"><code>fun collideOnly(vararg layers: Any)</code></pre><p>Сталкиваться только с объектами этих слоёв.</p><pre><code>ghost.collideOnly(&quot;wall&quot;)</code></pre></div><div class="m"><pre class="sig"><code>fun collideWithAll()</code></pre><p>Снимает все ограничения: объект снова сталкивается со всеми.</p></div><div class="m"><pre class="sig"><code>fun canCollideWith(other: GameObject): Boolean</code></pre><p>Столкнутся ли два объекта. Нужно согласие обоих: фильтр каждого должен пропускать слой другого. Столкновение и <code>onCollide</code> для такой пары не происходят.</p><pre><code>if (a.canCollideWith(b)) ...</code></pre></div><div class="m"><pre class="sig"><code>fun tween(from: Number, to: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH, tag: String = &quot;tween&quot;, onDone: () -&gt; Unit = {}, onValue: (Float) -&gt; Unit)</code></pre><p>Плавно меняет число от <code>from</code> до <code>to</code> и отдаёт его в <code>onValue</code>. Для всего, чего нет среди готовых анимаций: ширина, счётчик, громкость. Анимации с одинаковым <code>tag</code> заменяют друг друга, для одновременных задай разные имена.</p><pre><code>box.tween(box.width, 300, 0.5, Ease.BACK_OUT) { box.width = it }
+scoreLabel.tween(0, 1500, 2.0, tag = &quot;score&quot;) { scoreLabel.text = &quot;Счёт: ${it.toInt()}&quot; }</code></pre></div><div class="m"><pre class="sig"><code>fun moveAlongCurve(points: List&lt;Vec2&gt;, seconds: Number = 1.0, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Двигает по кривой Безье: начало в текущей точке, конец в последней, остальные точки тянут путь. Для дуг, траекторий полёта, облётов.</p><pre><code>ball.moveAlongCurve(listOf(vec2(100, -200), vec2(300, 0)), 1.2)</code></pre></div><div class="m"><pre class="sig"><code>fun rotateBy(degrees: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно поворачивает на столько градусов от текущего угла.</p><pre><code>wheel.rotateBy(360, 1.0, Ease.LINEAR)</code></pre></div><div class="m"><pre class="sig"><code>fun resizeTo(width: Number, height: Number, seconds: Number = 0.3, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно меняет размер.</p><pre><code>panel.resizeTo(400, 300, 0.4, Ease.BACK_OUT)</code></pre></div><div class="m"><pre class="sig"><code>fun animate(onDone: () -&gt; Unit = {}, build: AnimationScript.() -&gt; Unit)</code></pre><p>Запускает сценарий: шаги идут по очереди (см. <code>AnimationScript</code>). Остановить: <code>stopAnimations()</code>.</p><pre><code>hero.animate {
+    moveTo(200, 0, 1.0, Ease.BACK_OUT)
+    wait(0.5)
+    fadeOut(1)
+}</code></pre></div><div class="m"><pre class="sig"><code>fun outline(color: Color = Color.WHITE, width: Number = 2)</code></pre><p>Включает обводку. Работает у прямоугольников, кругов, картинок, кнопок и текста. Учитывает прозрачность и масштаб объекта.</p><pre><code>box.outline(Color.YELLOW, 3)</code></pre></div><div class="m"><pre class="sig"><code>fun removeOutline()</code></pre><p>Убирает обводку.</p></div><div class="m"><pre class="sig"><code>fun outlineTo(width: Number, color: Color = outlineColor, seconds: Number = 0.2, ease: Ease = Ease.SMOOTH, onDone: () -&gt; Unit = {})</code></pre><p>Плавно меняет толщину и цвет обводки. Для подсветки при наведении.</p><pre><code>onUpdate { if (box.isHovered) box.outlineTo(3, Color.YELLOW) else box.outlineTo(0) }</code></pre></div><div class="m"><pre class="sig"><code>fun hitbox(width: Number, height: Number, offsetX: Number = 0, offsetY: Number = 0)</code></pre><p>Задаёт прямоугольный хитбокс. Столкновения, лучи и отладочная рамка (F1) используют его, а не размер картинки. Смещение считается от центра объекта. Можно менять в любой момент.</p><pre><code>player.hitbox(30, 60)          // уже и выше картинки
+player.hitbox(30, 20, 0, 20)   // только ноги, сдвиг на 20 вниз</code></pre></div><div class="m"><pre class="sig"><code>fun hitboxCircle(diameter: Number, offsetX: Number = 0, offsetY: Number = 0)</code></pre><p>Круглый хитбокс заданного диаметра. Картинка при этом может быть любой формы.</p><pre><code>tree.hitboxCircle(30, 0, 40)</code></pre></div><div class="m"><pre class="sig"><code>fun resetHitbox()</code></pre><p>Возвращает хитбокс по умолчанию: размер и форма самого объекта.</p><pre><code>player.resetHitbox()</code></pre></div><div class="m"><pre class="sig"><code>fun physics(rotates: Boolean = false)</code></pre><p>Подчиняет объект физике: падает, сталкивается, отскакивает. С <code>rotates = true</code> объект ещё и вращается от ударов, кренится, катится по склонам. Без флага вращения нет, как раньше.</p><pre><code>val crate = rectangle(300, 0, 60, 60) { physics(rotates = true) }
+val ball = circle(100, 0, 30) { physics(rotates = true); bounce = 0.5f }</code></pre></div><div class="m"><pre class="sig"><code>fun solidFrom(side: Side, arc: Number = 120)</code></pre><p>Делает объект твёрдым только с одной стороны. Платформа, на которую можно запрыгнуть снизу и встать сверху. arc — ширина твёрдого сектора в градусах. Событие onCollide с мягкой стороны не вызывается.</p><pre><code>platform.solidFrom(Side.TOP)</code></pre></div><div class="m"><pre class="sig"><code>fun solidFromAngle(angle: Number, arc: Number = 120)</code></pre><p>Твёрдость со стороны, заданной углом (0 вправо, 90 вниз, -90 вверх). Угол считается от поворота объекта, поэтому повёрнутая платформа сохраняет свою «верхнюю» сторону.</p><pre><code>ramp.solidFromAngle(-45, arc = 90)</code></pre></div><div class="m"><pre class="sig"><code>fun solidFromAllSides()</code></pre><p>Снова твёрдый со всех сторон.</p><pre><code>platform.solidFromAllSides()</code></pre></div><div class="m"><pre class="sig"><code>fun applyForce(fx, fy)</code></pre><p>Сила на один кадр: вызывай каждый кадр, пока она нужна. Ускорение = сила / масса, тяжёлое тело разгоняется медленнее.</p><pre><code>onUpdate { rocket.applyForce(0, -3000) }</code></pre></div><div class="m"><pre class="sig"><code>fun applyImpulse(ix, iy)</code></pre><p>Мгновенный удар: скорость меняется на импульс / масса.</p><pre><code>ball.applyImpulse(200, -400)</code></pre></div><div class="m"><pre class="sig"><code>fun applyTorque(t)</code></pre><p>Вращающая сила на один кадр (нужно <code>rotates = true</code>).</p><pre><code>onUpdate { wheel.applyTorque(500) }</code></pre></div><div class="m"><pre class="sig"><code>fun applySpin(impulse)</code></pre><p>Мгновенный вращающий удар.</p><pre><code>box.applySpin(300)</code></pre></div><div class="m"><pre class="sig"><code>fun centerOfMass(offsetX, offsetY)</code></pre><p>Сдвигает центр масс от центра хитбокса. Низкий центр масс делает тело устойчивым, высокий опрокидывает его. Нужно <code>rotates = true</code>.</p><pre><code>boat.centerOfMass(0, 20)</code></pre></div><div class="m"><pre class="sig"><code>fun resetCenterOfMass()</code></pre><p>Возвращает центр масс в центр хитбокса.</p><pre><code>boat.resetCenterOfMass()</code></pre></div><div class="m"><pre class="sig"><code>fun hitboxPolygon(vararg points: Number)</code></pre><p>Многоугольный хитбокс по точкам вокруг объекта. Точки идут парами x, y от центра объекта: (0, 0) — центр, x вправо, y вниз. Минимум три точки. Выпуклая форма до 8 точек остаётся одним куском, вогнутая сама режется на выпуклые. Точки поворачиваются вместе с телом.</p><pre><code>ship.hitboxPolygon(0, -30,  25, 25,  -25, 25)   // треугольник острым концом вверх</code></pre></div><div class="m"><pre class="sig"><code>fun hitboxPolygon(points: List&lt;Vec2&gt;)</code></pre><p>То же списком точек.</p><pre><code>ship.hitboxPolygon(listOf(Vec2(0, -30), Vec2(25, 25), Vec2(-25, 25)))</code></pre></div><div class="m"><pre class="sig"><code>fun addHitboxPolygon(vararg points: Number)</code></pre><p>Добавляет ещё один многоугольник к хитбоксу: составная форма (туловище и рука, буква Г).</p><pre><code>robot.hitboxPolygon(-20, -40, 20, -40, 20, 40, -20, 40)
+robot.addHitboxPolygon(20, -10, 50, -10, 50, 10, 20, 10)</code></pre></div><div class="m"><pre class="sig"><code>fun hitboxFromJson(json: String)</code></pre><p>Загружает многоугольники из JSON. Понимает три записи: <code>{&quot;polygons&quot;: [[[x, y], ...], ...]}</code>, <code>{&quot;points&quot;: [[x, y], ...]}</code> и просто <code>[[x, y], ...]</code> (или плоский <code>[x, y, x, y, ...]</code>). При ошибке игра остановится с понятным сообщением.</p><pre><code>ship.hitboxFromJson(game.loadText(&quot;ship.json&quot;) ?: error(&quot;нет ship.json&quot;))</code></pre></div><div class="m"><pre class="sig"><code>fun hitboxToJson(): String</code></pre><p>Записывает форму в JSON <code>{&quot;polygons&quot;: [...]}</code>. Можно сохранить файлом (<code>saveText</code>) и потом загрузить обратно.</p><pre><code>game.saveText(&quot;ship.json&quot;, ship.hitboxToJson())</code></pre></div><div class="m"><pre class="sig"><code>fun addHitbox(width, height, offsetX = 0, offsetY = 0)</code></pre><p>Добавляет прямоугольную часть к составному хитбоксу. Первый вызов add... заменяет хитбокс по умолчанию, дальше части накапливаются. Все части принадлежат одному телу: летят и вращаются вместе.</p><pre><code>player.addHitbox(30, 50)          // туловище
+player.addHitbox(60, 10, 0, 30)   // щит под ногами</code></pre></div><div class="m"><pre class="sig"><code>fun addHitboxCircle(diameter, offsetX = 0, offsetY = 0)</code></pre><p>Добавляет круглую часть к составному хитбоксу (голова, колесо).</p><pre><code>bike.addHitbox(80, 20)
+bike.addHitboxCircle(30, -40, 15)
+bike.addHitboxCircle(30, 40, 15)</code></pre></div></section><section id="Rectangle"><div class="kind">класс : GameObject</div><h1>Rectangle</h1><p>Закрашенный прямоугольник. Создаётся функцией <code>rectangle(...)</code>. Коллайдер — прямоугольник такого же размера. Своих свойств нет, все — от <code>GameObject</code>.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>rectangle(x, y, width, height) { ... }</code></pre><p>Создание. См. <code>Game.rectangle</code>.</p><pre><code>rectangle(0, 250, 800, 40) { color = Color.GRAY; solid() }</code></pre></div></section><section id="Circle"><div class="kind">класс : GameObject</div><h1>Circle</h1><p>Закрашенный круг. Диаметр равен <code>width</code> (и <code>height</code>). Создаётся функцией <code>circle(...)</code>. Коллайдер — круг.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>radius</code></td><td>Радиус. Запись меняет <code>width</code> и <code>height</code> вместе.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>circle(x, y, radius) { ... }</code></pre><p>Создание. См. <code>Game.circle</code>.</p><pre><code>circle(0, 0, 20) { color = Color.YELLOW; physics(); bounce = 0.8f }</code></pre></div></section><section id="Text"><div class="kind">класс : GameObject</div><h1>Text</h1><p>Текст. Многострочный через <code>\n</code>. Позиция — точка привязки <code>anchor</code>, строки выравниваются по ней (центр → по центру, левый край → по левому). Размер <code>width</code>/<code>height</code> вычисляется при отрисовке, поэтому по тексту можно кликать. Коллайдера нет.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>String</td><td><code>text</code></td><td>Сам текст. Можно менять в любой момент: <code>label.text = &quot;Счёт: 5&quot;</code>.</td></tr><tr><td class='t'>Float</td><td><code>fontSize</code></td><td>Размер шрифта.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>text(string, x, y, size) { ... }</code></pre><p>Создание. См. <code>Game.text</code>.</p><pre><code>val score = text(&quot;Счёт: 0&quot;, -430, -280, 22) {
+    ui = true
+    anchor = Anchor.TOP_LEFT
+}</code></pre></div></section><section id="Sprite"><div class="kind">класс : GameObject</div><h1>Sprite</h1><p>Картинка из assets. Грузится в фоне: пока не загрузилась, ничего не рисуется. Если файл не найден — рисуется розовый прямоугольник, а в консоль выводится сообщение. Размер берётся из файла, если не задан вручную. Умеет обрезку (`crop`), листы спрайтов с анимациями (`sheet`, `animation`, `play`) и GIF: путь с `.gif` проигрывается сам.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Texture?</td><td><code>texture</code></td><td>Загруженная картинка или <code>null</code> (ещё грузится или не найдена).</td></tr><tr><td class='t'>Int</td><td><code>frame</code></td><td>Номер показанного кадра. Присвоение останавливает анимацию и показывает кадр.</td></tr><tr><td class='t'>Int</td><td><code>frameCount</code></td><td>Сколько кадров в листе или GIF (0, пока файл не загрузился; у обычной картинки 1).</td></tr><tr><td class='t'>Float</td><td><code>animationSpeed</code></td><td>Скорость анимации: 2 — вдвое быстрее, 0.5 — вдвое медленнее. По умолчанию 1.</td></tr><tr><td class='t'>String?</td><td><code>currentAnimation</code></td><td>Имя играющей анимации или null.</td></tr><tr><td class='t'>Boolean</td><td><code>isPlaying</code></td><td>Идёт ли анимация сейчас.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>sprite(path, x, y, width, height) { ... }</code></pre><p>Создание. См. <code>Game.sprite</code>.</p><pre><code>sprite(&quot;hero.png&quot;, 0, 0, 64, 64) { physics() }</code></pre></div><div class="m"><pre class="sig"><code>fun bakeHitbox(tolerance: Number = 2, alphaThreshold: Int = 128)</code></pre><p>Запекает хитбокс по форме картинки: находит контур непрозрачной части и упрощает до многоугольника. Задай размер спрайта до вызова. Картинка грузится в фоне: до загрузки хитбокс обычный, запекание произойдёт сразу после неё. <code>tolerance</code> — допуск в пикселях картинки (меньше — точнее, но больше вершин). <code>alphaThreshold</code> — с какой прозрачности (0…255) пиксель считается твёрдым. Дырки внутри и мелкие пятна игнорируются. Результат запоминается для того же файла и тех же настроек.</p><pre><code>val tree = sprite(&quot;tree.png&quot;, 300, 200) { physics(); bakeHitbox(tolerance = 3) }
+// посмотреть контур: F1; сохранить: saveText(&quot;tree.json&quot;, tree.hitboxToJson())</code></pre></div><div class="m"><pre class="sig"><code>fun sheet(frameWidth, frameHeight, margin = 0, spacing = 0)</code></pre><p>Нарезает файл на кадры одинакового размера: сетка слева направо, сверху вниз, номера с нуля. <code>margin</code> — отступ от краёв файла, <code>spacing</code> — промежуток между кадрами (пиксели). Размер спрайта становится размером кадра.</p><pre><code>val hero = sprite(&quot;hero.png&quot;, 200, 300) { sheet(32, 48) }</code></pre></div><div class="m"><pre class="sig"><code>fun frame(x, y, width, height)</code></pre><p>Добавляет кадр вручную (прямоугольник файла). Для листов, где кадры разного размера. Номера идут по порядку добавления.</p><pre><code>boss.frame(0, 0, 64, 64)
+boss.frame(64, 0, 80, 64)</code></pre></div><div class="m"><pre class="sig"><code>fun crop(x, y, width, height)</code></pre><p>Обрезает: показывается только этот прямоугольник. У листа и GIF он отсчитывается внутри каждого кадра, у обычной картинки внутри файла. Размер спрайта подстраивается под кусок.</p><pre><code>logo.crop(0, 0, 64, 64)
+fire.crop(4, 4, 24, 40)   // обрезать каждый кадр GIF</code></pre></div><div class="m"><pre class="sig"><code>fun resetCrop()</code></pre><p>Снимает обрезку.</p><pre><code>logo.resetCrop()</code></pre></div><div class="m"><pre class="sig"><code>fun animation(name, frames: Iterable&lt;Int&gt;, fps = 10, loop = true)</code></pre><p>Описывает анимацию: какие кадры (номера в листе) идут подряд и с какой скоростью.</p><pre><code>hero.animation(&quot;run&quot;, 4..9, fps = 12)
+hero.animation(&quot;jump&quot;, listOf(10, 11, 12), fps = 8, loop = false)</code></pre></div><div class="m"><pre class="sig"><code>fun animation(name, frames, durations: List&lt;Number&gt;, loop = true)</code></pre><p>То же, но с длительностью каждого кадра в секундах.</p><pre><code>hero.animation(&quot;blink&quot;, 0..2, listOf(1.5, 0.1, 0.1))</code></pre></div><div class="m"><pre class="sig"><code>fun play(name, loop: Boolean? = null, onFinish: (() -&gt; Unit)? = null)</code></pre><p>Запускает анимацию. Если она уже идёт, не перезапускает, поэтому можно вызывать каждый кадр. <code>loop = null</code> — как задано в <code>animation</code>. <code>onFinish</code> вызывается, когда анимация без цикла дошла до конца. Неизвестное имя останавливает игру с понятным сообщением.</p><pre><code>onUpdate { hero.play(if (moving) &quot;run&quot; else &quot;idle&quot;) }
+hero.play(&quot;hit&quot;, onFinish = { hero.play(&quot;idle&quot;) })</code></pre></div><div class="m"><pre class="sig"><code>fun stop()</code></pre><p>Останавливает анимацию на текущем кадре.</p><pre><code>hero.stop()</code></pre></div><div class="m"><pre class="sig"><code>fun resume()</code></pre><p>Продолжает остановленную анимацию.</p><pre><code>hero.resume()</code></pre></div></section><section id="Button"><div class="kind">класс : GameObject</div><h1>Button</h1><p>Прямоугольная кнопка с подписью по центру. Сама светлеет при наведении мыши. Клик — через <code>onClick</code>. Размер по умолчанию 200×56.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>String</td><td><code>label</code></td><td>Подпись. Допускает <code>\n</code>.</td></tr><tr><td class='t'>Color</td><td><code>textColor</code></td><td>Цвет подписи.</td></tr><tr><td class='t'>Float</td><td><code>fontSize</code></td><td>Размер шрифта подписи (по умолчанию 20).</td></tr><tr><td class='t'>Color?</td><td><code>hoverColor</code></td><td>Цвет при наведении. <code>null</code> — автоматически светлее основного.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>button(label, x, y, width, height) { ... }</code></pre><p>Создание. См. <code>Game.button</code>.</p><pre><code>button(&quot;Играть&quot;, 0, 0) {
+    color = Color.hex(&quot;2f7d4f&quot;)
+    onClick { startGame() }
+}</code></pre></div></section><section id="Line"><div class="kind">класс</div><h1>Line</h1><p>Прямая линия с толщиной. Создаётся через `line(...)`. Начало линии — `position`, поэтому её можно двигать и плавно менять как любой объект (`moveBy`, `fadeOut`...). Концы можно привязать к объектам: линия будет тянуться за ними. Коллайдера у линии нет. Клик по ней работает с запасом в несколько пикселей, чтобы попасть в тонкую линию.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>thickness</code></td><td>Толщина в игровых пикселях.</td></tr><tr><td class='t'>Float</td><td><code>dash, gap</code></td><td>Длина штриха и пробела. Если любое из чисел 0 — линия сплошная.</td></tr><tr><td class='t'>Boolean</td><td><code>rounded</code></td><td><code>true</code> — круглые концы, <code>false</code> — плоские.</td></tr><tr><td class='t'>Vec2</td><td><code>start</code></td><td>Где линия начинается. Если конец привязан к объекту, он остаётся на месте.</td></tr><tr><td class='t'>Vec2</td><td><code>end</code></td><td>Где линия заканчивается.</td></tr><tr><td class='t'>Float</td><td><code>length</code></td><td>Длина линии (только чтение).</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun attachStart(obj: GameObject)</code></pre><p>Привязывает начало к центру объекта.</p><pre><code>rope.attachStart(player)</code></pre></div><div class="m"><pre class="sig"><code>fun attachEnd(obj: GameObject)</code></pre><p>Привязывает конец к центру объекта.</p><pre><code>rope.attachEnd(box)</code></pre></div><div class="m"><pre class="sig"><code>fun detach()</code></pre><p>Отвязывает оба конца: они остаются там, где стоят сейчас.</p></div></section><section id="Ray"><div class="kind">класс</div><h1>Ray / RayHit</h1><p>Луч: невидимая линия, которая узнаёт, какие объекты лежат у неё на пути. Сам ничего не рисует (если не вызвать `show()`) и ни с чем не сталкивается. Видит объекты с физикой (`solid()`, `physics()`) и по желанию триггеры. Декорации без физики луч не замечает. Слои работают как у столкновений: `ray.ignore("player")`, `ray.collideOnly("wall")`. Если начало луча внутри объекта, встреча засчитывается с расстоянием 0, поэтому того, кто стреляет, исключай через `ignoreObjects`. <b>Два способа:</b> `cast()` — мгновенно, результат сразу в `hits`; `fire(speed)` — кончик летит, о каждой встрече сообщает `onHit`. <b>RayHit</b> — результат встречи: `obj` (что), `point` (где), `normal` (куда смотрит поверхность), `distance` (как далеко от начала).</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>maxDistance</code></td><td>Как далеко летит луч. По умолчанию 1000.</td></tr><tr><td class='t'>Boolean</td><td><code>stopOnHit</code></td><td><code>true</code> — остановиться на первом объекте (по умолчанию), <code>false</code> — пройти насквозь и собрать все.</td></tr><tr><td class='t'>Boolean</td><td><code>hitTriggers</code></td><td>Замечать ли триггеры. По умолчанию нет.</td></tr><tr><td class='t'>Float</td><td><code>angle</code></td><td>Направление в градусах: 0 — вправо, 90 — вниз.</td></tr><tr><td class='t'>Vec2</td><td><code>direction</code></td><td>Единичный вектор направления (только чтение).</td></tr><tr><td class='t'>List&lt;RayHit&gt;</td><td><code>hits</code></td><td>Всё, что встретил луч, от ближнего к дальнему.</td></tr><tr><td class='t'>RayHit?</td><td><code>firstHit</code></td><td>Первая встреча или <code>null</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>hasHit</code></td><td>Встретил ли луч хоть что-нибудь.</td></tr><tr><td class='t'>Float</td><td><code>reach</code></td><td>Сколько луч уже прошёл.</td></tr><tr><td class='t'>Vec2</td><td><code>end</code></td><td>Где сейчас конец луча.</td></tr><tr><td class='t'>Boolean</td><td><code>isFlying</code></td><td>Летит ли ещё луч после <code>fire</code>.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun cast(): List&lt;RayHit&gt;</code></pre><p>Пускает луч мгновенно на всю длину и возвращает всё встреченное.</p><pre><code>laser.cast()
+laser.firstHit?.obj?.destroy()</code></pre></div><div class="m"><pre class="sig"><code>fun fire(speed: Number)</code></pre><p>Пускает луч в полёт: кончик движется со скоростью <code>speed</code> пикселей в секунду.</p><pre><code>ray.onHit { hit -&gt; hit.obj.destroy() }
+ray.fire(800)</code></pre></div><div class="m"><pre class="sig"><code>fun aimAt(target: Vec2) / aimAt(target: GameObject)</code></pre><p>Направляет луч на точку или объект.</p><pre><code>laser.aimAt(mouse)</code></pre></div><div class="m"><pre class="sig"><code>fun ignoreObjects(vararg objects: GameObject)</code></pre><p>Не замечать эти объекты. Нужно, чтобы луч не упирался в стрелка.</p><pre><code>laser.ignoreObjects(player)</code></pre></div><div class="m"><pre class="sig"><code>fun onHit(action: (RayHit) -&gt; Unit)</code></pre><p>Вызывается для каждого встреченного объекта.</p><pre><code>laser.onHit { println(it.obj.tag) }</code></pre></div><div class="m"><pre class="sig"><code>fun onFinish(action: () -&gt; Unit)</code></pre><p>Вызывается, когда луч закончил путь.</p></div><div class="m"><pre class="sig"><code>fun show(color: Color = Color.RED, thickness: Number = 2)</code></pre><p>Рисует луч линией (с точкой на месте первой встречи). Удобно для отладки и лазеров.</p><pre><code>ray.show(Color.CYAN, 3)</code></pre></div><div class="m"><pre class="sig"><code>fun hide()</code></pre><p>Перестаёт рисовать луч.</p></div></section><section id="Vec2"><div class="kind">класс данных</div><h1>Vec2</h1><p>Двумерный вектор (точка или направление). <b>Неизменяемый</b>: любое действие возвращает новый вектор. Создание: <code>vec2(10, 20)</code> без f или <code>Vec2(10f, 20f)</code>.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>x</code></td><td>Компонента X.</td></tr><tr><td class='t'>Float</td><td><code>y</code></td><td>Компонента Y.</td></tr><tr><td class='t'>Float</td><td><code>length</code></td><td>Длина вектора.</td></tr><tr><td class='t'>Vec2</td><td><code>Vec2.ZERO</code></td><td>Нулевой вектор (0, 0).</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>operator fun plus(other: Vec2): Vec2</code></pre><p>Сложение: <code>a + b</code>.</p></div><div class="m"><pre class="sig"><code>operator fun minus(other: Vec2): Vec2</code></pre><p>Вычитание: <code>a - b</code>.</p></div><div class="m"><pre class="sig"><code>operator fun times(k: Number): Vec2</code></pre><p>Умножение на число: <code>v * 2</code> или <code>v * 0.5</code>.</p></div><div class="m"><pre class="sig"><code>operator fun div(k: Number): Vec2</code></pre><p>Деление на число: <code>v / 2</code>.</p></div><div class="m"><pre class="sig"><code>operator fun unaryMinus(): Vec2</code></pre><p>Противоположный вектор: <code>-v</code>.</p></div><div class="m"><pre class="sig"><code>fun normalized(): Vec2</code></pre><p>Вектор длиной 1 в том же направлении (для нулевого — нулевой).</p><pre><code>val dir = (target.position - enemy.position).normalized()
+enemy.velocity = dir * 120f</code></pre></div><div class="m"><pre class="sig"><code>fun dot(other: Vec2): Float</code></pre><p>Скалярное произведение.</p></div><div class="m"><pre class="sig"><code>fun distanceTo(other: Vec2): Float</code></pre><p>Расстояние до другой точки.</p><pre><code>if (player.position.distanceTo(enemy.position) &lt; 100f) alarm()</code></pre></div><div class="m"><pre class="sig"><code>fun vec2(x: Number, y: Number): Vec2</code></pre><p>Создаёт вектор из любых чисел.</p><pre><code>player.position = vec2(0, 200)</code></pre></div></section><section id="Color"><div class="kind">класс данных</div><h1>Color</h1><p>Цвет. Компоненты <code>r</code>, <code>g</code>, <code>b</code>, <code>a</code> — числа от 0 до 1.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>r, g, b, a</code></td><td>Красный, зелёный, синий, прозрачность.</td></tr><tr><td class='t'>Color</td><td><code>Color.WHITE, BLACK, GRAY, RED, GREEN, BLUE, YELLOW, ORANGE, CYAN, TRANSPARENT</code></td><td>Готовые цвета.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>Color(r: Float, g: Float, b: Float, a: Float = 1f)</code></pre><p>Создание из компонент 0…1.</p><pre><code>Color(0.2f, 0.4f, 1f)</code></pre></div><div class="m"><pre class="sig"><code>fun Color.rgb(r: Int, g: Int, b: Int, a: Int = 255): Color</code></pre><p>Создание из чисел 0…255.</p><pre><code>Color.rgb(255, 128, 0)</code></pre></div><div class="m"><pre class="sig"><code>fun Color.hex(code: String): Color</code></pre><p>Создание из HEX: <code>&quot;ff8800&quot;</code>, <code>&quot;#ff8800&quot;</code> или с прозрачностью <code>&quot;ff880080&quot;</code>.</p><pre><code>Color.hex(&quot;3e4c70&quot;)</code></pre></div><div class="m"><pre class="sig"><code>fun withAlpha(alpha: Float): Color</code></pre><p>Копия цвета с другой прозрачностью.</p><pre><code>Color.RED.withAlpha(0.5f)</code></pre></div><div class="m"><pre class="sig"><code>fun lighter(amount: Float = 0.15f): Color</code></pre><p>Светлее.</p></div><div class="m"><pre class="sig"><code>fun darker(amount: Float = 0.15f): Color</code></pre><p>Темнее.</p></div></section><section id="Camera"><div class="kind">класс</div><h1>Camera</h1><p>Камера. Смещает и увеличивает мир. Объекты с <code>ui = true</code> камеру игнорируют. Доступна как <code>camera</code> внутри <code>game { }</code>.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>x, y</code></td><td>Куда смотрит камера (центр экрана в мире).</td></tr><tr><td class='t'>Vec2</td><td><code>position</code></td><td><code>x</code> и <code>y</code> вместе.</td></tr><tr><td class='t'>Float</td><td><code>zoom</code></td><td>Увеличение: 1 — обычное, 2 — вдвое ближе.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun follow(target: GameObject, speed: Number = 6)</code></pre><p>Камера плавно едет за объектом каждый кадр. <code>speed</code> — «резкость» (0 — прилипнуть мгновенно).</p><pre><code>camera.follow(player, 6)</code></pre></div><div class="m"><pre class="sig"><code>fun stopFollowing()</code></pre><p>Прекращает слежение.</p></div><div class="m"><pre class="sig"><code>fun lookAt(x: Number, y: Number)</code></pre><p>Мгновенно ставит камеру в точку.</p><pre><code>camera.lookAt(0, 0)</code></pre></div><div class="m"><pre class="sig"><code>fun moveTo(x: Number, y: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH)</code></pre><p>Плавно перемещает камеру.</p><pre><code>camera.moveTo(300, 0, 1)</code></pre></div><div class="m"><pre class="sig"><code>fun zoomTo(targetZoom: Number, seconds: Number = 0.5, ease: Ease = Ease.SMOOTH)</code></pre><p>Плавно меняет увеличение.</p><pre><code>camera.zoomTo(2, 0.5)</code></pre></div><div class="m"><pre class="sig"><code>fun shake(power: Number = 10, seconds: Number = 0.3)</code></pre><p>Тряска камеры: <code>power</code> — амплитуда в пикселях, затухает за <code>seconds</code>.</p><pre><code>camera.shake(10, 0.3)</code></pre></div></section><section id="PhysicsWorld"><div class="kind">класс</div><h1>PhysicsWorld</h1><p>Физический мир, доступен как <code>world</code>. Внутри работает <b>Box2D</b> (порт JBox2D на чистом Kotlin, исходники лежат в <code>core/src/commonMain/kotlin/org/jbox2d</code>, лицензия в <code>core/THIRD_PARTY</code>; частицы и редкие соединения Gear, Friction, Motor, ConstantVolume убраны ради быстрой сборки). Снаружи всё прежнее: <code>physics()</code>, <code>solid()</code>, <code>trigger()</code>, <code>onCollide</code>, слои, лучи, <code>onGround</code>. Для каждого объекта с физикой создаётся тело Box2D. Всё, что ты меняешь руками (положение, скорость, хитбокс, масса, трение, отскок), переносится в тело перед шагом, а после шага новое положение и скорость возвращаются в объект. Box2D считает в метрах: в движке 50 пикселей = 1 метр.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>gravity</code></td><td>Гравитация (по умолчанию 1000 пикселей/с²). Удобнее менять через <code>gravity</code> внутри игры.</td></tr><tr><td class='t'>World</td><td><code>box2d</code></td><td>Мир Box2D для тех, кто хочет вызвать Box2D напрямую (соединения, запросы). Размеры у него в метрах (50 пикселей = 1 метр).</td></tr><tr><td class='t'>Float</td><td><code>airDrag</code></td><td>Сопротивление воздуха для всех тел сразу (прибавляется к <code>drag</code> каждого объекта).</td></tr></table></section><section id="Timer"><div class="kind">класс</div><h1>Timer</h1><p>Таймер. Создаётся через `after(...)` (один раз) и `every(...)` (по кругу) и ими же управляется: можно поставить на паузу, продолжить, начать заново, отменить, привязать к объекту. Таймеры замирают вместе с игрой на паузе и идут медленнее при `game.timeScale < 1`.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>interval</code></td><td>Сколько секунд между срабатываниями.</td></tr><tr><td class='t'>Int</td><td><code>runs</code></td><td>Сколько раз таймер уже сработал.</td></tr><tr><td class='t'>Boolean</td><td><code>finished</code></td><td>Закончил ли таймер работу или был отменён.</td></tr><tr><td class='t'>Boolean</td><td><code>isPaused</code></td><td>Стоит ли на паузе.</td></tr><tr><td class='t'>Boolean</td><td><code>ignoreTimeScale</code></td><td><code>true</code> — идти по настоящему времени, даже когда игра замедлена. Удобно для интерфейса.</td></tr><tr><td class='t'>Float</td><td><code>timeLeft</code></td><td>Сколько секунд осталось до следующего срабатывания.</td></tr><tr><td class='t'>Float</td><td><code>progress</code></td><td>Какая часть интервала прошла, от 0 до 1. Для полосок перезарядки.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun pause()</code></pre><p>Останавливает таймер.</p><pre><code>bomb.pause()</code></pre></div><div class="m"><pre class="sig"><code>fun resume()</code></pre><p>Продолжает с того места, где остановили.</p><pre><code>bomb.resume()</code></pre></div><div class="m"><pre class="sig"><code>fun restart()</code></pre><p>Начинает отсчёт заново. Работает и для таймера, который уже закончил: он запускается снова.</p><pre><code>cooldown.restart()</code></pre></div><div class="m"><pre class="sig"><code>fun cancel()</code></pre><p>Отменяет таймер: действие больше не выполнится.</p><pre><code>bomb.cancel()</code></pre></div><div class="m"><pre class="sig"><code>fun attachTo(obj: GameObject): Timer</code></pre><p>Таймер исчезнет вместе с объектом, отменять вручную не нужно.</p><pre><code>every(1) { shoot() }.attachTo(enemy)</code></pre></div><div class="m"><pre class="sig"><code>fun onFinish(action: () -&gt; Unit): Timer</code></pre><p>Вызывается, когда отработаны все повторы. Для <code>after</code> — после единственного срабатывания. При <code>cancel()</code> не вызывается.</p><pre><code>every(1, times = 5) { spawn() }.onFinish { nextWave() }</code></pre></div></section><section id="Debug"><div class="kind">класс</div><h1>Debug</h1><p>Отладочная информация поверх игры. Доступна как <code>debug</code>. Клавиша <b>F1</b> в игре включает и выключает всё сразу (<code>enabled</code>).</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Boolean</td><td><code>enabled</code></td><td>Общий выключатель. По умолчанию <code>true</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>grid</code></td><td>Сетка мира.</td></tr><tr><td class='t'>Float</td><td><code>gridSize</code></td><td>Шаг сетки (по умолчанию 50).</td></tr><tr><td class='t'>Boolean</td><td><code>axes</code></td><td>Оси: X красная, Y зелёная.</td></tr><tr><td class='t'>Boolean</td><td><code>colliders</code></td><td>Контуры коллайдеров: зелёные — <code>solid</code>, голубые — <code>physics</code>, жёлтые — <code>trigger</code>.</td></tr><tr><td class='t'>Boolean</td><td><code>mouse</code></td><td>Координаты мыши в мире.</td></tr><tr><td class='t'>Boolean</td><td><code>cameraInfo</code></td><td>Положение и зум камеры.</td></tr><tr><td class='t'>Boolean</td><td><code>fps</code></td><td>Счётчик кадров.</td></tr><tr><td class='t'>Color</td><td><code>gridColor</code></td><td>Цвет сетки.</td></tr><tr><td class='t'>Color</td><td><code>textColor</code></td><td>Цвет текста отладки.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun showAll()</code></pre><p>Включает всё сразу: сетку, оси, коллайдеры, мышь, камеру, FPS.</p><pre><code>debug.showAll()</code></pre></div></section><section id="Anchor"><div class="kind">перечисление</div><h1>Anchor</h1><p>Точка привязки. Определяет, какая точка объекта считается его позицией, а также где находится начало координат окна (<code>origin</code>). Каждое значение хранит смещения <code>offsetX</code> и <code>offsetY</code> от 0 до 1.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Anchor</td><td><code>TOP_LEFT, TOP_CENTER, TOP_RIGHT</code></td><td>Верхний ряд.</td></tr><tr><td class='t'>Anchor</td><td><code>CENTER_LEFT, CENTER, CENTER_RIGHT</code></td><td>Средний ряд. <code>CENTER</code> — по умолчанию.</td></tr><tr><td class='t'>Anchor</td><td><code>BOTTOM_LEFT, BOTTOM_CENTER, BOTTOM_RIGHT</code></td><td>Нижний ряд.</td></tr></table></section><section id="Ease"><div class="kind">класс</div><h1>Ease</h1><p>Кривая анимации: как меняется скорость от начала (0) к концу (1). Передаётся в любую анимацию: <code>box.moveTo(200, 0, 1.0, Ease.BACK_OUT)</code>. Названия читаются так: <b>IN</b> — разгон, <b>OUT</b> — торможение, <b>IN_OUT</b> — и то и другое. Свою кривую можно задать формулой: <code>Ease { t -&gt; t * t * t }</code>, где t идёт от 0 до 1. Всего готовых кривых 29, список в <code>Ease.all</code>.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Ease</td><td><code>LINEAR</code></td><td>Равномерно.</td></tr><tr><td class='t'>Ease</td><td><code>SMOOTH</code></td><td>Плавный старт и финиш. По умолчанию для движения.</td></tr><tr><td class='t'>Ease</td><td><code>QUAD_IN / QUAD_OUT / QUAD_IN_OUT</code></td><td>Мягкая кривая (квадрат). Короткие имена: <code>IN</code>, <code>OUT</code>, <code>IN_OUT</code>.</td></tr><tr><td class='t'>Ease</td><td><code>CUBIC_*, QUART_*</code></td><td>То же, но резче (куб и четвёртая степень).</td></tr><tr><td class='t'>Ease</td><td><code>SINE_*</code></td><td>Очень мягкая, по синусу.</td></tr><tr><td class='t'>Ease</td><td><code>EXPO_*</code></td><td>Почти стоит, потом резкий рывок (или наоборот).</td></tr><tr><td class='t'>Ease</td><td><code>CIRC_*</code></td><td>Дуга окружности: резкий старт или резкая остановка.</td></tr><tr><td class='t'>Ease</td><td><code>BACK_IN / BACK_OUT / BACK_IN_OUT</code></td><td>Отъезд назад перед стартом (IN) или проскок за цель и возврат (OUT). Хорошо для появления окон и кнопок.</td></tr><tr><td class='t'>Ease</td><td><code>ELASTIC_*</code></td><td>Резиновая пружина: колеблется возле цели.</td></tr><tr><td class='t'>Ease</td><td><code>BOUNCE_IN / BOUNCE_OUT / BOUNCE_IN_OUT</code></td><td>Отскоки, как у мячика. <code>BOUNCE</code> — то же, что <code>BOUNCE_OUT</code>.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>Ease(name: String = &quot;custom&quot;, curve: (Float) -&gt; Float)</code></pre><p>Своя кривая по формуле. <code>t</code> идёт от 0 до 1, результат должен идти от 0 до 1.</p><pre><code>val wobble = Ease { t -&gt; t + sin(t * 20) * 0.05f }
+box.moveTo(300, 0, 1.0, wobble)</code></pre></div><div class="m"><pre class="sig"><code>fun Ease.bezier(x1: Number, y1: Number, x2: Number, y2: Number): Ease</code></pre><p>Кривая Безье, как в CSS (<code>cubic-bezier</code>). Точки (x1, y1) и (x2, y2) тянут кривую. x от 0 до 1.</p><pre><code>box.moveTo(300, 0, 1.0, Ease.bezier(0.25, 0.1, 0.25, 1.0))</code></pre></div><div class="m"><pre class="sig"><code>fun Ease.steps(count: Int): Ease</code></pre><p>Ступеньки: значение меняется скачками. Для покадровых эффектов.</p><pre><code>bar.fadeTo(1, 2.0, Ease.steps(5))</code></pre></div><div class="m"><pre class="sig"><code>operator fun invoke(t: Float): Float</code></pre><p>Значение кривой: <code>Ease.OUT(0.5f)</code>.</p></div></section><section id="Body"><div class="kind">перечисление</div><h1>Body</h1><p>Тип физического тела, хранится в <code>obj.body</code>.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Body</td><td><code>NONE</code></td><td>Нет физики (по умолчанию).</td></tr><tr><td class='t'>Body</td><td><code>STATIC</code></td><td>Неподвижное (<code>solid()</code> или <code>trigger()</code>).</td></tr><tr><td class='t'>Body</td><td><code>DYNAMIC</code></td><td>Подчиняется физике (<code>physics()</code>).</td></tr></table></section><section id="Key"><div class="kind">перечисление</div><h1>Key</h1><p>Клавиши. Используются в <code>Key.D.isDown</code>, <code>onKey</code>, <code>onKeyUp</code>.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Key</td><td><code>A … Z</code></td><td>Буквы.</td></tr><tr><td class='t'>Key</td><td><code>N0 … N9</code></td><td>Цифры верхнего ряда.</td></tr><tr><td class='t'>Key</td><td><code>UP, DOWN, LEFT, RIGHT</code></td><td>Стрелки.</td></tr><tr><td class='t'>Key</td><td><code>SPACE, ENTER, ESCAPE, TAB, BACKSPACE</code></td><td>Служебные.</td></tr><tr><td class='t'>Key</td><td><code>SHIFT, CTRL</code></td><td>Модификаторы.</td></tr><tr><td class='t'>Key</td><td><code>F1</code></td><td>Переключает отладку (занята движком, но обработчик можно добавить тоже).</td></tr></table></section><section id="Screen"><div class="kind">класс</div><h1>Screen / ScaleMode</h1><p>Размер окна и то, как в него вписано игровое поле. Объект лежит в `game.screen`, обычно его читают, а не меняют. Режим выбирается через `game.scaleMode`. <b>FIT</b>: поле целиком, пропорции сохраняются, по краям чёрные поля. <b>EXPAND</b>: окно заполнено целиком, на широком экране виден больше мир по бокам, на высоком — сверху и снизу. Чтобы интерфейс не уезжал, приклеивай его к краям через `pin(...)`.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>width, height</code></td><td>Видимая область в игровых пикселях.</td></tr><tr><td class='t'>Float</td><td><code>scale</code></td><td>Во сколько раз игровой пиксель больше настоящего.</td></tr><tr><td class='t'>Float</td><td><code>offsetX, offsetY</code></td><td>Отступ поля от края окна (настоящие пиксели; при FIT это чёрные поля).</td></tr><tr><td class='t'>Float</td><td><code>safeLeft, safeTop, safeRight, safeBottom</code></td><td>Закрытые чёлкой и панелями края в игровых пикселях. 0, если ничего не закрыто.</td></tr><tr><td class='t'>Float</td><td><code>pixelWidth, pixelHeight</code></td><td>Размер окна в настоящих пикселях.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun toGame(point: Vec2): Vec2</code></pre><p>Переводит точку окна (пиксели) в точку игрового поля. Бэкенды так обрабатывают мышь и касания.</p></div><div class="m"><pre class="sig"><code>enum ScaleMode { FIT, EXPAND }</code></pre><p>Режимы подгонки под окно.</p><pre><code>scaleMode = ScaleMode.EXPAND</code></pre></div></section><section id="Viewport"><div class="kind">класс</div><h1>Viewport</h1><p>Перевод координат между миром и экраном. Нужен редко: для обычных задач хватает <code>mouse</code>. Доступен как <code>viewport</code> внутри движка.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>width, height</code></td><td>Размер экрана.</td></tr><tr><td class='t'>Anchor</td><td><code>origin</code></td><td>Где находится (0, 0) мира на экране.</td></tr><tr><td class='t'>Vec2</td><td><code>originPoint</code></td><td>Точка экрана, соответствующая началу координат.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun toScreen(world: Vec2, camera: Camera): Vec2</code></pre><p>Точка мира → пиксель экрана.</p></div><div class="m"><pre class="sig"><code>fun toWorld(screen: Vec2, camera: Camera): Vec2</code></pre><p>Пиксель экрана → точка мира.</p></div></section><section id="AnimationScript"><div class="kind">класс</div><h1>AnimationScript</h1><p>Сценарий анимации: набор шагов, которые идут один за другим. Создаётся через <code>obj.animate { ... }</code>, внутри пишутся шаги. Все шаги используют обычные анимации объекта, а значит работают с любыми <code>Ease</code>, паузой игры и <code>timeScale</code>. Остановить весь сценарий: <code>obj.stopAnimations()</code>.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>moveTo(x, y, seconds, ease) / moveBy(dx, dy, seconds, ease)</code></pre><p>Шаг: двигаться.</p><pre><code>moveTo(200, 0, 1.0, Ease.BACK_OUT)</code></pre></div><div class="m"><pre class="sig"><code>moveAlongCurve(points, seconds, ease)</code></pre><p>Шаг: двигаться по кривой Безье.</p></div><div class="m"><pre class="sig"><code>fadeTo(alpha, seconds, ease) / fadeIn(seconds) / fadeOut(seconds)</code></pre><p>Шаг: менять прозрачность.</p><pre><code>fadeOut(0.5)</code></pre></div><div class="m"><pre class="sig"><code>rotateTo(degrees, seconds, ease) / rotateBy(degrees, seconds, ease)</code></pre><p>Шаг: поворачиваться.</p><pre><code>rotateBy(90, 0.3)</code></pre></div><div class="m"><pre class="sig"><code>scaleTo(target, seconds, ease)</code></pre><p>Шаг: менять масштаб.</p><pre><code>scaleTo(2)</code></pre></div><div class="m"><pre class="sig"><code>resizeTo(width, height, seconds, ease)</code></pre><p>Шаг: менять размер.</p></div><div class="m"><pre class="sig"><code>colorTo(color, seconds, ease)</code></pre><p>Шаг: менять цвет.</p><pre><code>colorTo(Color.RED, 0.5)</code></pre></div><div class="m"><pre class="sig"><code>wait(seconds)</code></pre><p>Пауза между шагами.</p><pre><code>wait(1)</code></pre></div><div class="m"><pre class="sig"><code>call { ... }</code></pre><p>Выполнить действие и сразу идти дальше.</p><pre><code>call { hero.destroy() }</code></pre></div><div class="m"><pre class="sig"><code>parallel { ... }</code></pre><p>Всё внутри запускается одновременно. Идём дальше, когда закончится самое долгое.</p><pre><code>parallel {
+    scaleTo(2)
+    fadeOut(1)
+}</code></pre></div><div class="m"><pre class="sig"><code>sequence { ... }</code></pre><p>Цепочка шагов как один шаг. Нужна внутри <code>parallel</code>, если одна дорожка состоит из нескольких шагов.</p></div><div class="m"><pre class="sig"><code>repeat(times) { ... }</code></pre><p>Повторить шаги указанное число раз.</p><pre><code>repeat(3) {
+    rotateBy(20, 0.1)
+    rotateBy(-20, 0.1)
+}</code></pre></div><div class="m"><pre class="sig"><code>forever { ... }</code></pre><p>Повторять шаги бесконечно, пока не вызван <code>stopAnimations()</code> или объект не удалён. Внутри нужен хотя бы один шаг с ненулевой длительностью.</p><pre><code>forever {
+    moveBy(0, -20, 0.5)
+    moveBy(0, 20, 0.5)
+}</code></pre></div></section><section id="Animation"><div class="kind">класс</div><h1>Animation</h1><p>Одна анимация. Создаётся методами <code>moveTo</code>, <code>fadeOut</code>, <code>zoomTo</code> и др. Анимация того же вида заменяет предыдущую (теги: <code>move</code>, <code>fade</code>, <code>rotate</code>, <code>scale</code>, <code>color</code>, <code>zoom</code>). Свою руками создавать не нужно.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>String</td><td><code>tag</code></td><td>Вид анимации.</td></tr><tr><td class='t'>Boolean</td><td><code>finished</code></td><td>Закончилась ли.</td></tr></table></section><section id="Platform"><div class="kind">интерфейсы</div><h1>Platform / SoundPlayer</h1><p>Всё, что зависит от системы: файлы, картинки, звук, сохранения. Ядро знает только этот интерфейс, поэтому одинаково работает на всех платформах. Реализации: `ComposePlatform` (Android, iOS, десктоп, веб) и `JvmPlatform` (запуск без Gradle). Нужен только тем, кто подключает свою платформу. Результаты загрузки приходят через `onResult`, потому что в браузере чтение асинхронно.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>String</td><td><code>name</code></td><td>Название платформы.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun log(message: String)</code></pre><p>Вывести сообщение в журнал.</p></div><div class="m"><pre class="sig"><code>fun readBytes(path: String, onResult: (ByteArray?) -&gt; Unit)</code></pre><p>Читает файл из assets.</p></div><div class="m"><pre class="sig"><code>fun loadImage(path: String, onResult: (Texture?) -&gt; Unit)</code></pre><p>Загружает картинку.</p></div><div class="m"><pre class="sig"><code>fun loadSound(path: String, onResult: (SoundPlayer?) -&gt; Unit)</code></pre><p>Загружает звук.</p></div><div class="m"><pre class="sig"><code>fun saveFile(name: String, data: ByteArray): Boolean</code></pre><p>Сохраняет файл игрока.</p></div><div class="m"><pre class="sig"><code>fun loadFile(name: String): ByteArray?</code></pre><p>Загружает файл игрока.</p></div><div class="m"><pre class="sig"><code>fun quit()</code></pre><p>Закрывает игру.</p></div><div class="m"><pre class="sig"><code>SoundPlayer.play(volume: Float, loop: Boolean)</code></pre><p>Запускает звук (каждый вызов — новая копия, можно играть поверх).</p></div><div class="m"><pre class="sig"><code>SoundPlayer.stop()</code></pre><p>Останавливает все копии звука.</p></div></section><section id="Sound"><div class="kind">класс</div><h1>Sound</h1><p>Звук. Получить: `sound("jump.wav")`. Грузится в фоне, поэтому `play()` можно вызывать сразу. Лучше всего везде работает wav.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Float</td><td><code>volume</code></td><td>Громкость по умолчанию, 0…1.</td></tr><tr><td class='t'>Boolean</td><td><code>isLoaded</code></td><td>Загрузился ли звук (только чтение).</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun play(volume: Number? = null, loop: Boolean = false)</code></pre><p>Проигрывает звук. <code>volume</code> — громкость 0…1 (по умолчанию <code>volume</code> звука). <code>loop = true</code> — по кругу, для музыки. Повторный вызов запускает ещё одну копию.</p><pre><code>val music = sound(&quot;theme.wav&quot;)
+music.play(0.5, loop = true)</code></pre></div><div class="m"><pre class="sig"><code>fun stop()</code></pre><p>Останавливает звук (все его копии).</p><pre><code>music.stop()</code></pre></div></section><section id="Assets"><div class="kind">объект</div><h1>Assets</h1><p>Загрузка картинок, звуков и файлов. Обычно им пользуются через `Game`: `sound()`, `preload()`, `readText()`. Запросы, пришедшие до готовности платформы, ждут и выполняются позже. Каждый файл загружается один раз.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>String</td><td><code>platformName</code></td><td>Название платформы: Android, iOS, Desktop, Web.</td></tr></table><h2>Функции</h2><div class="m"><pre class="sig"><code>fun attach(platform: Platform)</code></pre><p>Подключает платформу. Вызывает бэкенд.</p></div><div class="m"><pre class="sig"><code>fun image(path: String, onResult: (Texture?) -&gt; Unit)</code></pre><p>Картинка из кеша или с загрузкой.</p></div><div class="m"><pre class="sig"><code>fun sound(path: String): Sound</code></pre><p>Звук из кеша или с загрузкой.</p></div><div class="m"><pre class="sig"><code>fun readBytes(path: String, onResult: (ByteArray?) -&gt; Unit)</code></pre><p>Прочитать файл из assets.</p></div><div class="m"><pre class="sig"><code>fun preload(paths: List&lt;String&gt;, onDone: () -&gt; Unit)</code></pre><p>Загрузить список файлов.</p></div><div class="m"><pre class="sig"><code>fun save(name: String, data: ByteArray): Boolean / fun load(name: String): ByteArray?</code></pre><p>Сохранения игрока.</p></div><div class="m"><pre class="sig"><code>fun log(message: String)</code></pre><p>Сообщение в журнал платформы.</p></div></section><section id="GameView"><div class="kind">функция</div><h1>GameView (Compose)</h1><p>Показывает игру на Android, iOS, десктопе и в вебе: цикл кадров, ввод, масштабирование. Размер окна подхватывается сам, режим подгонки задаёт `game.scaleMode` (см. `Screen`). Безопасная зона (чёлка) передаётся игре автоматически. Касание экрана работает как клик мышью.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>@Composable fun GameView(game: Game, modifier: Modifier = Modifier.fillMaxSize(), assets: suspend (String) -&gt; ByteArray, onQuit: () -&gt; Unit = {})</code></pre><p><code>assets</code> — как прочитать файл по имени, обычно <code>{ path -&gt; readResourceBytes(&quot;composeResources/vector2d.app.resources/files/$path&quot;) }</code>. <code>onQuit</code> вызывается при <code>game.quit()</code>.</p><pre><code>GameView(
+    game = remember { myGame() },
+    assets = { path -&gt; readResourceBytes(&quot;composeResources/vector2d.app.resources/files/$path&quot;) },
+    onQuit = { exitApplication() }
+)</code></pre></div><div class="m"><pre class="sig"><code>object VectorAndroid { lateinit var context: Context }</code></pre><p>Только Android: перед показом игры один раз выполни <code>VectorAndroid.context = applicationContext</code> (нужен для звука и сохранений).</p></div></section><section id="JvmPlatform"><div class="kind">класс</div><h1>JvmPlatform</h1><p>Платформа для запуска без Gradle. Файлы берёт из `app/src/commonMain/composeResources/files`, сохранения кладёт в `~/.vector2d/<название игры>/`. Звук: wav, aiff, au.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>JvmPlatform(gameTitle: String, assetsDir: File = ...)</code></pre><p>Создание. <code>SwingWindow</code> делает это сам.</p></div></section><section id="Renderer"><div class="kind">интерфейс</div><h1>Renderer</h1><p>Всё, что умеет рисовать движок. Координаты в пикселях экрана. Реализация по умолчанию — <code>SwingRenderer</code> (Java2D). Чтобы перейти на другую графику, достаточно реализовать этот интерфейс. Нужен только тем, кто пишет свои объекты.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>fun clear(color: Color)</code></pre><p>Заливает экран.</p></div><div class="m"><pre class="sig"><code>fun drawBox(center: Vec2, size: Vec2, rotation: Float, color: Color, filled: Boolean = true, thickness: Float = 1f)</code></pre><p>Рисует прямоугольник: заливкой или контуром заданной толщины.</p></div><div class="m"><pre class="sig"><code>fun drawCircle(center: Vec2, radius: Float, color: Color, filled: Boolean = true, thickness: Float = 1f)</code></pre><p>Рисует круг: заливкой или контуром заданной толщины.</p></div><div class="m"><pre class="sig"><code>fun drawLine(from: Vec2, to: Vec2, color: Color, thickness: Float = 1f, rounded: Boolean = false)</code></pre><p>Рисует линию. <code>rounded</code> — круглые концы.</p></div><div class="m"><pre class="sig"><code>fun drawTexture(texture: Texture, center: Vec2, size: Vec2, rotation: Float, alpha: Float)</code></pre><p>Рисует картинку.</p></div><div class="m"><pre class="sig"><code>fun drawText(text: String, topLeft: Vec2, color: Color, fontSize: Float, align: Float = 0f)</code></pre><p>Рисует текст от верхнего левого угла. <code>align</code>: 0 — строки по левому краю, 0.5 — по центру, 1 — по правому.</p></div><div class="m"><pre class="sig"><code>fun measureText(text: String, fontSize: Float): Vec2</code></pre><p>Размер текста в пикселях.</p></div></section><section id="Texture"><div class="kind">класс</div><h1>Texture</h1><p>Загруженная картинка. Обычно нужна только внутри `sprite(...)`. `handle` понимает только бэкенд рисования (в Compose это `ImageBitmap`), движок его не трогает.</p><h2>Свойства</h2><table><tr><th>Тип</th><th>Имя</th><th>Описание</th></tr><tr><td class='t'>Any</td><td><code>handle</code></td><td>Картинка в формате бэкенда.</td></tr><tr><td class='t'>Int</td><td><code>width, height</code></td><td>Размер в пикселях.</td></tr><tr><td class='t'>ByteArray?</td><td><code>alpha</code></td><td>Прозрачность по байту на пиксель (по строкам, 0 — прозрачный). Нужна запеканию хитбокса. null, если платформа её не дала.</td></tr></table></section><section id="SwingWindow"><div class="kind">классы</div><h1>SwingWindow (запуск без Gradle)</h1><p>Окно на Java Swing для десктопа. Нужно только для запуска без Gradle (`run.sh`). Подключает `JvmPlatform`, ловит клавиши и мышь, запускает цикл кадров. Окно можно растягивать: игра подстраивается по `scaleMode`. На всех платформах через Gradle вместо него работает `GameView`.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>fun SwingWindow(game: Game).open()</code></pre><p>Показывает окно и запускает игру.</p><pre><code>SwingWindow(myGame()).open()</code></pre></div><div class="m"><pre class="sig"><code>fun close()</code></pre><p>Останавливает игру, закрывает окно и завершает программу.</p></div></section><section id="helpers"><div class="kind">функции</div><h1>Функции-помощники</h1><p>Свободные функции, доступные везде после <code>import vector2d.*</code>.</p><h2>Функции</h2><div class="m"><pre class="sig"><code>fun vec2(x: Number, y: Number): Vec2</code></pre><p>Создаёт вектор из любых чисел.</p><pre><code>vec2(10, 20)</code></pre></div><div class="m"><pre class="sig"><code>fun random(from: Number, to: Number): Float</code></pre><p>Случайное число в диапазоне.</p><pre><code>circle(random(-300, 300), -250, random(10, 30))</code></pre></div><div class="m"><pre class="sig"><code>fun chance(percent: Number): Boolean</code></pre><p>Возвращает <code>true</code> с вероятностью <code>percent</code> процентов.</p><pre><code>if (chance(25)) spawnBonus()</code></pre></div><div class="m"><pre class="sig"><code>fun lerp(a: Float, b: Float, t: Float): Float</code></pre><p>Линейная интерполяция: от <code>a</code> (при t=0) до <code>b</code> (при t=1).</p><pre><code>val x = lerp(0f, 100f, 0.5f)  // 50</code></pre></div></section></main>
+<script>function f(v){v=v.toLowerCase();document.querySelectorAll('#cl a').forEach(a=>a.style.display=a.dataset.s.includes(v)?'':'none')}</script>
+</body></html>

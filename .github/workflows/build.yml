@@ -1,0 +1,91 @@
+# Сборка проекта на серверах GitHub. Запускается при каждом push и вручную (вкладка Actions -> Run workflow).
+# Gradle wrapper в проекте нет, поэтому версия Gradle задаётся здесь.
+name: Сборка
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GRADLE_VERSION: "8.10.2"
+
+jobs:
+  # Тесты ядра и сборка десктопной версии: самая быстрая проверка, что код в порядке.
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Тесты ядра
+        run: gradle :core:desktopTest --stacktrace
+      - name: Компиляция десктопного приложения
+        run: gradle :app:desktopJar --stacktrace
+      - name: Готовый jar со всеми библиотеками (запуск: java -jar файл.jar)
+        run: gradle :app:packageUberJarForCurrentOS --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-jar
+          path: app/build/compose/jars/*.jar
+
+  # Android: собирает отладочный APK, который можно скачать из результатов сборки.
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Принять лицензии Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Сборка APK
+        run: gradle :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+  # Веб: собирает сайт с игрой.
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Сборка для браузера
+        run: gradle :app:jsBrowserDistribution --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: app/build/dist/js/productionExecutable
+
+  # iOS: только по ручному запуску (macOS-серверы медленные и в приватных репозиториях платные).
+  ios:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+      - name: Компиляция для iOS-симулятора
+        run: gradle :app:compileKotlinIosSimulatorArm64 --stacktrace
