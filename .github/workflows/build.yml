@@ -27,7 +27,7 @@ jobs:
         run: gradle :core:desktopTest --stacktrace
       - name: Компиляция десктопного приложения
         run: gradle :app:desktopJar --stacktrace
-      - name: Готовый jar со всеми библиотеками (запуск: java -jar файл.jar)
+      - name: 'Готовый jar со всеми библиотеками (запуск: java -jar файл.jar)'
         run: gradle :app:packageUberJarForCurrentOS --stacktrace
       - uses: actions/upload-artifact@v4
         with:
