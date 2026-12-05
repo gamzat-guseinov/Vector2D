@@ -7,8 +7,20 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      desktop:
+        description: "Десктоп: тесты и jar"
+        type: boolean
+        default: true
+      android:
+        description: "Android: APK"
+        type: boolean
+        default: true
+      web:
+        description: "Веб: сайт"
+        type: boolean
+        default: true
       ios:
-        description: "Собрать и для iOS (серверы macOS медленные)"
+        description: "iOS (серверы macOS медленные)"
         type: boolean
         default: false
 
@@ -18,6 +30,7 @@ env:
 jobs:
   # Тесты ядра и сборка десктопной версии: самая быстрая проверка, что код в порядке.
   desktop:
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.desktop == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +54,7 @@ jobs:
 
   # Android: собирает отладочный APK, который можно скачать из результатов сборки.
   android:
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.android == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +76,7 @@ jobs:
 
   # Веб: собирает сайт с игрой.
   web:
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.web == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
