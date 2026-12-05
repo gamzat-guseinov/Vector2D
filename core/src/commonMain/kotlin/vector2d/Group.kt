@@ -73,7 +73,7 @@ class Group : GameObject() {
     /** Точка в координатах внутри группы -> точка мира. */
     fun innerToWorld(inner: Vec2): Vec2 {
         val k = scale
-        val radians = Math.toRadians(rotation.toDouble())
+        val radians = degToRad(rotation.toDouble())
         val c = cos(radians).toFloat()
         val s = sin(radians).toFloat()
         val outer = Vec2(x + (inner.x * c - inner.y * s) * k, y + (inner.x * s + inner.y * c) * k)
@@ -83,7 +83,7 @@ class Group : GameObject() {
     /** Точка мира -> точка в координатах внутри группы. */
     fun worldToInner(world: Vec2): Vec2 {
         val outer = group?.worldToInner(world) ?: world
-        val radians = Math.toRadians(-rotation.toDouble())
+        val radians = degToRad(-rotation.toDouble())
         val c = cos(radians).toFloat()
         val s = sin(radians).toFloat()
         val dx = outer.x - x
@@ -96,7 +96,7 @@ class Group : GameObject() {
         drawOrder.addAll(members)
         sortByZIndex(drawOrder)
 
-        val radians = Math.toRadians(rotation.toDouble())
+        val radians = degToRad(rotation.toDouble())
         val c = cos(radians).toFloat()
         val s = sin(radians).toFloat()
 

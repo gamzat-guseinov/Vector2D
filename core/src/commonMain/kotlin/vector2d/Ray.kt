@@ -46,7 +46,7 @@ class Ray : GameObject() {
     /** Единичный вектор направления. */
     val direction: Vec2
         get() {
-            val radians = Math.toRadians(angle.toDouble())
+            val radians = degToRad(angle.toDouble())
             return Vec2(cos(radians).toFloat(), sin(radians).toFloat())
         }
 
@@ -90,7 +90,7 @@ class Ray : GameObject() {
     /** Направить луч на точку. */
     fun aimAt(target: Vec2) {
         val d = target - position
-        angle = Math.toDegrees(kotlin.math.atan2(d.y.toDouble(), d.x.toDouble())).toFloat()
+        angle = radToDeg(kotlin.math.atan2(d.y.toDouble(), d.x.toDouble())).toFloat()
     }
 
     /** Направить луч на центр объекта. */

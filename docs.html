@@ -179,7 +179,9 @@ val save = loadText("save.txt")            // null, если сохранени�
 <pre><code>vector2d/
   settings.gradle.kts, build.gradle.kts    сборка (Gradle)
   run.sh, run.bat                          запуск без Gradle (десктоп)
-  README.html                              эта документация
+  README.md                                описание проекта (English)
+  LICENSE                                  лицензия MIT
+  docs.html                                эта документация
   core/                                    ядро: чистый Kotlin
     src/commonMain/kotlin/vector2d/
       Game.kt          game(), класс Game: сцена, ввод, таймеры, файлы
@@ -321,6 +323,9 @@ fun playerLandsOnFloor() {
 <li>Запусти: <code>java -jar имя.jar</code>.</li>
 </ol>
 <p>Это сработает только для «толстого» jar, в котором лежат все библиотеки. Обычный jar, который собирает среда разработки, содержит только классы проекта, и запуск даст <code>NoClassDefFoundError</code>. Проверить, толстый ли он: <code>unzip -l имя.jar | head</code> (должны быть папки <code>androidx</code>, <code>kotlin</code>). Толстый jar десктопной версии собирает GitHub Actions: в блоке Artifacts задачи <code>desktop</code> лежит <code>desktop-jar</code>. Локально его делает команда <code>gradle :app:packageUberJarForCurrentOS</code>, файл появится в <code>app/build/compose/jars</code>.</p>
+
+<h3>Лицензия</h3>
+<p>Проект распространяется по лицензии MIT (файл <code>LICENSE</code>). Встроенный порт Box2D сохраняет свою лицензию в <code>core/THIRD_PARTY</code>.</p>
 </section><section id="concepts"><h1>Основные понятия</h1>
 <h3>Мир и координаты</h3>
 <ul>

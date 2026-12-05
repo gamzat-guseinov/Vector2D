@@ -8,8 +8,15 @@ plugins {
 kotlin {
     jvmToolchain(17)
     compilerOptions {
-        // Часть API Compose Resources помечена экспериментальной, разрешаем её для всего модуля.
+        // Экспериментальные API Compose и Kotlin, которые использует движок, разрешены для всего модуля:
+        // иначе сборка падает на каждой такой функции.
         optIn.add("org.jetbrains.compose.resources.ExperimentalResourceApi")
+        optIn.add("org.jetbrains.compose.resources.InternalResourceApi")
+        optIn.add("androidx.compose.ui.ExperimentalComposeUiApi")
+        optIn.add("androidx.compose.foundation.ExperimentalFoundationApi")
+        optIn.add("kotlinx.cinterop.ExperimentalForeignApi")
+        optIn.add("kotlinx.cinterop.BetaInteropApi")
+        optIn.add("kotlin.io.encoding.ExperimentalEncodingApi")
     }
 
     androidTarget()

@@ -1,11 +1,16 @@
 # Сборка проекта на серверах GitHub. Запускается при каждом push и вручную (вкладка Actions -> Run workflow).
 # Gradle wrapper в проекте нет, поэтому версия Gradle задаётся здесь.
-name: Сборка
+name: "Сборка"
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      ios:
+        description: "Собрать и для iOS (серверы macOS медленные)"
+        type: boolean
+        default: false
 
 env:
   GRADLE_VERSION: "8.10.2"
@@ -23,11 +28,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
-      - name: Тесты ядра
+      - name: "Тесты ядра"
         run: gradle :core:desktopTest --stacktrace
-      - name: Компиляция десктопного приложения
+      - name: "Компиляция десктопного приложения"
         run: gradle :app:desktopJar --stacktrace
-      - name: 'Готовый jar со всеми библиотеками (запуск: java -jar файл.jar)'
+      - name: "Готовый jar со всеми библиотеками (запуск: java -jar файл.jar)"
         run: gradle :app:packageUberJarForCurrentOS --stacktrace
       - uses: actions/upload-artifact@v4
         with:
@@ -46,9 +51,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
-      - name: Принять лицензии Android SDK
+      - name: "Принять лицензии Android SDK"
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-      - name: Сборка APK
+      - name: "Сборка APK"
         run: gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
@@ -67,16 +72,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
-      - name: Сборка для браузера
+      - name: "Сборка для браузера"
         run: gradle :app:jsBrowserDistribution --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: web
           path: app/build/dist/js/productionExecutable
 
-  # iOS: только по ручному запуску (macOS-серверы медленные и в приватных репозиториях платные).
+  # iOS: только по ручному запуску с галочкой ios (macOS-серверы медленные и в приватных репозиториях платные).
   ios:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.ios == 'true'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -87,5 +92,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
-      - name: Компиляция для iOS-симулятора
+      - name: "Компиляция для iOS-симулятора"
         run: gradle :app:compileKotlinIosSimulatorArm64 --stacktrace
